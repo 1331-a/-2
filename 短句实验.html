@@ -1,0 +1,1774 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 味加密 · 自由输入</title>
+<meta name="description" content="把原话藏进你写的句子，或选择 AI 味、群聊、xQc 等八种语气。复制整段就能还原。">
+<meta property="og:title" content="AI 味实验室 · 把原话藏进另一句话里">
+<meta property="og:description" content="自由输入，复制密文，分享给朋友解密。所有文字都在你的浏览器里处理。">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fffef7">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDQ4IDQ4IiBmaWxsPSJub25lIj4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTcgMjQgMjQpIiBzdHJva2U9IiMxOTFhMTciIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxyZWN0IHg9IjQiIHk9IjUiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSIjMTkxYTE3IiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iMyIgeT0iMi43IiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSIxMSIgZmlsbD0iI2ZmZGEzMyIgc3Ryb2tlLXdpZHRoPSIyLjYiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoMTUgMjMgMjIpIiBzdHJva2Utd2lkdGg9IjIuNSI+CjxwYXRoIGQ9Ik0xOCAxMGgxMG0tOSAwdjlMMTEgMzFxLTEgNCAzIDRoMThxNCAwIDMtNGwtOC0xMnYtOVoiIGZpbGw9IiNmZmZlZjAiLz4KPHBhdGggZD0iTTE2IDI0YzMtMiA2IDMuMiAxNC0uNWw1IDhRMzYgMzUgMzIgMzVIMTRxLTQgMC0zLTNaIiBmaWxsPSIjMWUyMDFhIi8+CjxwYXRoIGQ9Ik0xOSAyOXYuMW03IDF2LjEiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzLjIiLz4KPC9nPjwvZz48cGF0aCBkPSJNMTAgMTVoNW0tMi41LTIuNXY1IiBzdHJva2U9IiMxOTFhMTciIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#20211c;--dim:#63645e;--yellow:#ffdb39;--line:#deded6;--leaf:#d5f7a3}
+body{margin:0;color:var(--ink);background:radial-gradient(#ddddd1 .8px,transparent .95px) 50% 0/16px 16px,#f8f8ef;font:15px/1.65 "Microsoft YaHei UI","PingFang SC","Microsoft YaHei",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0}
+button,select{cursor:pointer}
+button{border:0;padding:0;background:none;white-space:nowrap;font-weight:700}
+button,select,textarea{border-radius:9px}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #3e65b2;outline-offset:3px}
+button:hover{filter:brightness(.94);text-decoration:underline;text-underline-offset:4px}
+button:active{transform:translateY(1px)}
+[hidden]{display:none!important}
+.wrap{max-width:1080px;width:91%;margin:auto}
+header{background:#fffef7;border-bottom:2px solid var(--ink)}
+.row,.brand,.tab,.intro,.top{display:flex;align-items:center;gap:10px}
+.row,.top,.intro{justify-content:space-between}
+.top{height:66px}
+.brand{font-size:20px;font-weight:900;letter-spacing:-.8px}
+.brand img{width:40px}
+.muted,footer,.note{color:var(--dim);font-size:13px}
+.top .muted{display:flex;align-items:center;gap:8px}
+.top .muted:before{content:'';width:8px;height:8px;background:#a0df56;border:1.5px solid var(--ink);border-radius:50%}
+.intro{min-height:172px;overflow:hidden;padding:30px 0 24px;position:relative}
+.intro img{position:absolute;right:3%;width:280px;bottom:-1px}
+.intro h1{margin:0 0 9px;font-size:clamp(28px,4.2vw,46px);line-height:1.32;letter-spacing:-1.6px;font-weight:900}
+mark{color:inherit;background:linear-gradient(transparent 60%,var(--yellow) 60% 94%,transparent 94%);padding:0 3px}
+.intro p,h2,h3,p{margin:0}
+.intro p{color:#56574f;font-size:15px}
+.board{display:grid;grid-template-columns:44fr 56fr;border:2px solid;border-radius:18px;box-shadow:4px 5px 0 var(--ink);overflow:hidden;background:white}
+section{min-width:0;padding:26px 28px}
+h2{font-size:19px;letter-spacing:-.4px}
+h3{font-size:16px}
+.out{border-left:2px solid;background:#fff9d9;display:flex;flex-direction:column}
+select,textarea{display:block;border:1px solid #c9cac1;background:#fff;padding:8px 9px;width:100%}
+label,.label{display:block;color:var(--dim);font-size:13px;font-weight:600}
+label select{color:var(--ink);font-size:15px;font-weight:500;margin-top:5px}
+.tab{border:1.5px solid var(--ink);background:white;padding:3px;border-radius:10px;gap:2px}
+.tab button{border-radius:6px;font-size:13px;padding:5px 10px;line-height:1.5}
+.tab button[aria-pressed=true]{background:var(--ink);color:white}
+#quote{flex:1;font-size:clamp(20px,2vw,25px);font-weight:650;letter-spacing:-.3px;line-height:1.72;padding:24px 0 19px;display:flex;align-items:center}
+#verified,.ok{background:var(--leaf);font-weight:600;font-size:12px;border-radius:5px;line-height:1.8;display:inline-block;padding:1px 6px;margin-right:8px;color:var(--ink)}
+.action{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;line-height:1.4;border:1.8px solid var(--ink);padding:10px 14px;background:var(--yellow);box-shadow:2px 2px var(--ink)}
+.action.secondary{background:white}
+.actions{display:flex;align-items:center;gap:12px;margin-top:19px}
+svg{vertical-align:middle;flex-shrink:0}
+.explain{background:#fffef9;margin-top:26px;border-radius:16px;border:1.8px solid var(--ink)}
+.explain h2{font-size:18px}
+#read{margin-top:23px;border:2px solid;border-radius:16px;background:white}
+textarea{margin-top:15px;resize:vertical;min-height:90px}
+#decoded{margin-top:17px;font-weight:600}
+#decoded.bad{color:#972523}
+footer{margin:22px 0 32px;text-align:center}
+@media(max-width:900px){section{padding:22px}.intro img{width:240px;right:0}.intro{min-height:148px}.intro p{max-width:52vw}}
+@media(max-width:800px){.board{grid-template-columns:1fr}.out{border-left:none;border-top:2px solid}#steps{grid-template-columns:1fr;gap:14px}#steps>div+div{border-left:none;padding:0}.intro img{width:29vw}.intro p{max-width:57vw}.intro{min-height:130px;padding:24px 0}#plain{font-size:18px}#quote{font-size:21px}.tab button{padding:5px 9px}}
+@media(max-width:560px){.brand{font-size:17px}.brand img{width:34px}.top{height:58px}section{padding:18px 16px}.intro h1{font-size:26px}.intro p{font-size:13px;max-width:65vw}.intro img{right:-5px;width:30vw}.intro{padding:22px 0 16px;min-height:115px}.tab button{padding:5px 7px;font-size:12px}h2,.explain h2{font-size:17px}#quote{padding:20px 0;font-size:19px}.action{padding:9px 11px}#steps{margin-top:14px}.top .muted,footer{font-size:12px}#slots{gap:12px 8px}#slots label select{font-size:14px}.explain .row{flex-wrap:wrap;gap:3px}.actions{flex-wrap:wrap}table{font-size:12px}th,td{padding:6px 3px}}
+@media(max-width:370px){.intro img{display:none}.intro p{max-width:100%}.out .row{flex-wrap:wrap}.top .muted{font-size:11px}}
+.intro p,#quote{text-wrap:balance}
+@media(max-width:560px){.intro p{max-width:61vw}.intro img{width:29vw}}
+
+.board{grid-template-columns:1fr 1fr}
+textarea{background:#fffefa;border:1.5px solid #c7c8ba;padding:14px;line-height:1.8;font-size:16px;min-height:145px}
+textarea:focus{background:#fff}
+textarea::placeholder{color:#828379}
+label{font:inherit;color:inherit}
+.light{color:var(--dim);font-weight:500;font-size:13px}
+.out{min-height:345px}
+#quote{display:block;line-height:1.75;max-height:375px;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap;text-wrap:wrap;font-size:21px;user-select:all}
+#quote code{display:block;background:#fffdf5;line-height:1.5;padding:8px 10px;border:1px dashed #b9b598;border-radius:8px;font-size:13px;margin-top:10px}
+#quote.empty{display:grid;place-content:center;justify-items:center;gap:10px;color:#766e4e;font-size:14px;font-weight:500;text-align:center}
+#quote.empty svg{width:48px;height:48px}
+#count,#plainCount{font-variant-numeric:tabular-nums}
+.note{line-height:1.7}
+#modeTip{margin-top:12px}
+button:disabled{opacity:.42;cursor:default;text-decoration:none}
+.stretch{flex:1}
+.space{margin-top:8px}
+.link{font-size:14px;display:flex;align-items:center;gap:5px}
+#read{margin-top:26px;box-shadow:3px 4px 0 var(--ink)}
+#in{min-height:94px}
+#decoded{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6faed;border-radius:10px;padding:14px;max-height:450px;overflow:auto;font-size:17px;user-select:all}
+#read .actions{margin-top:15px}
+#read:target{scroll-margin:12px}
+.bad{color:#972523;margin-top:10px}
+#explain{padding:16px 24px}
+summary{font-weight:700;cursor:pointer}
+details p{margin:10px 0;font-size:14px;line-height:1.8;}
+#feedback{font-size:13px;color:#355124}
+.chip{font-size:13px;color:var(--dim)}
+.wrap-line{flex-wrap:wrap}
+#decodeResult{margin-top:18px}
+#decoded{margin-top:10px}
+#decodeMsg{font-size:14px}
+#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;padding:9px 18px;background:var(--ink);color:white;border-radius:8px;font-size:14px;z-index:4}
+@media(max-width:800px){.board{grid-template-columns:1fr}.out{min-height:270px}textarea{min-height:105px}.intro p{max-width:57vw}#quote{font-size:19px}#quote.empty svg{width:40px;height:40px}.actions{margin-top:14px}}
+@media(max-width:560px){#explain{padding:14px 16px}.tab button{padding:6px 10px}.intro p{font-size:13px;max-width:62vw}#modeTip{font-size:12px}.tip-mute{display:none}.out{min-height:255px}#read{margin-top:21px}#quote.empty{padding:15px 0}#in{min-height:95px}}
+.top .muted{margin-left:auto}
+#shareSite{font-size:13px;padding:8px 11px;margin-left:8px}
+.preference{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:15px}
+.preference label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:700;min-height:32px}
+.preference input{appearance:none;position:relative;background:#dfdfd5;border:1.6px solid var(--ink);border-radius:30px;margin:0;width:36px;height:21px;cursor:pointer}
+.preference input:before{content:"";position:absolute;top:50%;left:3px;transform:translateY(-50%);width:13px;height:13px;background:var(--ink);border-radius:50%;transition:left .15s}
+.preference input:checked{background:var(--leaf)}
+.preference input:checked:before{left:17px}
+.preference input:focus-visible{outline:3px solid #3e65b2;outline-offset:3px}
+#xqcPanel{margin-top:13px;padding:9px 12px 11px;border-radius:10px;background:#f5f6ef}
+#xqcPanel .preference{margin:0}
+#xqcPanel:has(:checked){background:#f0f9df}
+#xqcHint{margin-top:2px;color:#4b523e}
+#xqcWarning{background:#ffe99d;border-radius:6px;font-size:13px;font-weight:650;align-self:start;padding:3px 8px;margin-top:14px}
+#sceneDetect{font-size:13px;color:#4e582d;font-weight:650}
+#sceneHint{font-size:13px;margin-top:3px}
+#signals{margin-top:8px;color:var(--dim);font-size:13px}
+#signals summary{font-weight:500}
+#signals p{font-size:13px;margin-bottom:0;white-space:pre-line;overflow-wrap:anywhere}
+#readHint,#plainTip{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;background:#f4f7e9;padding:9px 12px;border-radius:9px;font-size:14px;margin-top:12px}
+#readHint button,#plainTip button{text-decoration:underline;text-underline-offset:3px}
+#readHint span{overflow-wrap:anywhere}
+.out .actions{flex-wrap:wrap}
+.voiceRow{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:15px}
+.voiceRow label{font-weight:700;font-size:14px}
+#voiceStyle{flex:1;min-width:126px;padding:8px;border:1.5px solid #c7c8ba;background:#fffefa;font-size:14px;font-weight:600}
+#customVisibleMode{border:1.5px solid var(--ink);background:white;padding:7px 10px;font-size:14px}
+#customVisibleMode[aria-pressed=true]{background:var(--ink);color:white}
+#customVisibleBox{margin-top:13px}
+#customVisible{min-height:88px;margin-top:7px}
+#editCover{font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#visibleLimit{font-size:12px;margin-top:6px}
+#plain{min-height:115px}
+#quote{flex:1 1 auto}
+@media(max-width:400px){.voiceRow label{width:100%}.intro h1{font-size:23px}}
+@media(max-width:520px){.top:has(#shareSite) .muted{display:none}.top{flex-wrap:wrap;height:auto;min-height:60px;padding:8px 0}}
+/* 挑战起 */
+#mainNav,.gTabs,.gLine,.gTop,#openGift,.kicker,#legend,.shareRow,.gPrompt,.answer,.gInfo,#giftForm{display:flex;align-items:center;gap:10px}
+#mainNav{margin:20px 0 0;gap:4px;border:2px solid;background:#fff;width:max-content;max-width:100%;padding:4px;border-radius:13px;box-shadow:2px 2px var(--ink)}
+#mainNav a,.gTabs a,#game .buttonLink{display:inline-flex;gap:6px;align-items:center;text-decoration:none;color:var(--ink);font-size:15px;font-weight:750;border-radius:8px;padding:7px 17px;white-space:nowrap}
+#mainNav a[aria-current],.gTabs a[aria-current]{color:#fff;background:var(--ink)}
+#mainNav a:not([aria-current]):hover,.gTabs a:not([aria-current]):hover,#openGift:hover{background:#ffec8b}
+#game{margin-top:12px}
+#game a:focus-visible,#mainNav a:focus-visible,#game input:focus-visible{outline:3px solid #3e65b2;outline-offset:3px}
+.gHero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0 24px}
+.gHero h1{font-weight:900;font-size:clamp(30px,4vw,46px);line-height:1.35;margin:6px 0 8px;letter-spacing:-1.5px}
+.gHero p{color:#505147}
+.gArt{margin:0 4%;flex-shrink:0}
+.kicker{font-weight:750;font-size:13px;letter-spacing:1px;color:#5c5e52}
+.kicker i{width:25px;height:1px;background:currentColor}
+.gLine,.gTop{justify-content:space-between;flex-wrap:wrap}
+.gTop{padding-bottom:15px}
+.gTabs{gap:4px}
+.gTabs b{font-size:12px;background:#eaeae0;padding:0 7px;border-radius:12px;color:var(--ink)}
+.gTabs [aria-current] b{background:var(--yellow)}
+#openGift{border:1.6px solid;border-radius:9px;background:white;padding:7px 12px;font-size:14px;gap:6px}
+#giftForm{background:white;border:1.8px solid;border-radius:14px;padding:16px;flex-wrap:wrap;margin:0 0 16px;font-weight:700}
+#giftForm input{border:1px solid #b2b3ab;background:#fffefa;flex:1 1 240px;padding:9px 12px;border-radius:8px;font-weight:500}
+#giftError{width:100%;font-size:14px;color:#96261d}
+.gBoard{border:2px solid;border-radius:18px;overflow:hidden;display:grid;grid-template-columns:46fr 54fr;box-shadow:4px 5px var(--ink);background:white}
+.gBoard>div{padding:30px;min-width:0}
+.gPrompt{align-items:stretch;background:#fff7cb;border-right:2px solid;flex-direction:column}
+.gPrompt .gLine{font-size:14px}
+#roundType{font-size:13px;font-weight:700}
+.gProgress{position:relative;border-radius:6px;height:9px;border:1.6px solid;background:#fffefa;overflow:hidden}
+#progressFill{background:var(--yellow);height:100%}
+.gWord{margin:auto 0;padding:27px 0 32px}
+#gQuestion{font-size:clamp(20px,2.05vw,25px);line-height:1.75;letter-spacing:0;outline:none;font-weight:750;overflow-wrap:anywhere;text-wrap:pretty}
+#gScene{display:inline-block;font-size:13px;background:var(--yellow);border:1.5px solid;border-radius:6px;font-weight:750;padding:1px 8px;margin-bottom:13px}
+.gSmall,.gPrompt .gSmall{font-size:13px;color:#606154}
+#answers{display:grid;gap:12px;margin:19px 0}
+.answer{padding:13px 15px;width:100%;gap:13px;text-align:left;background:#fffef8;border:1.7px solid #c7c8ba;white-space:normal;font-size:16px;line-height:1.55;min-height:66px;border-radius:12px}
+.answer:hover:not(:disabled){background:#fff9cd;border-color:var(--ink);filter:none;text-decoration:none;box-shadow:2px 2px var(--ink)}
+.answer:disabled{opacity:1;filter:none}
+.answer b{display:grid;place-items:center;background:white;border:1.6px solid;border-radius:8px;flex:0 0 31px;height:31px;font-size:15px}
+.answer .tier{margin-left:auto}
+.answerBody{min-width:0;overflow-wrap:anywhere}
+.pickLabel{display:block;font-size:12px;font-weight:600;margin-top:2px}
+.answer.yes{background:#e5f9c7;border-color:#518120}
+.answer.no{background:#ffe3db;border-color:#b94424}
+.answer.yes b{background:#b6ed6e}
+.answer.no b{background:#ffaa96}
+.answer.dim{color:#75776b;background:#f6f6f3}
+.tier{font-weight:750;font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;line-height:1.5;letter-spacing:.2px}
+.tier:before{content:"";display:inline-block;width:8px;height:8px;transform:rotate(45deg);background:currentColor;border-radius:2px}
+.t0{background:#e1ebeb;color:#345959}.t1{background:#dbeaff;color:#154c9c}.t2{background:#edddff;color:#733397}.t3{background:#ffdf83;color:#823500}
+.gInfo{flex-wrap:wrap;gap:9px;font-size:13px;color:#5c5d54}
+.gCard h3{margin:10px 0 5px;font-size:19px;line-height:1.55}
+.gCard p{font-size:14px;line-height:1.8}
+.gCard .credit{display:inline-block;font-size:12px;color:#46633a;margin:7px 0 12px;text-underline-offset:3px}
+.shareRow{flex-wrap:wrap;gap:8px;border-top:1px dashed #c9c9bd;padding-top:13px;margin-top:auto}
+.shareRow button{font-size:13px;padding:5px 10px;border:1px solid #abaa9b;background:#fff}
+.shareRow code{font:700 14px monospace;margin-right:auto;letter-spacing:.4px}
+.shareRow button:last-child{border-color:var(--ink);background:#fff6bf}
+#outcome h3{font-size:17px}
+#resultLabel{font-size:17px;color:#41631c;display:block;margin-bottom:8px}
+#resultLabel.miss{color:#9c371e}
+#nextRound{margin-top:18px}
+#records{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:19px}
+#records .gCard,.gEnd{border:1.8px solid var(--ink);border-radius:15px;padding:21px 22px;background:white;box-shadow:3px 3px var(--ink);display:flex;align-items:stretch;flex-direction:column}
+.gEnd{grid-column:1/-1;text-align:center;align-items:center;gap:15px;padding:50px 18px}
+.gEnd h2{font-size:24px}
+#shelfInfo{margin-top:7px}
+#tierFilter{width:auto;font-size:14px}
+#gameRules{background:#fffef9;margin-top:24px;border-radius:14px;border:1.5px solid;padding:14px 20px;font-size:14px}
+#legend{flex-wrap:wrap}
+#quote.long{font-size:17px;line-height:1.85;max-height:460px}
+@media(max-width:850px){
+.gBoard{grid-template-columns:1fr}
+.gPrompt{border-right:0;border-bottom:2px solid}
+.gBoard>div{padding:21px}
+.gWord{padding:11px 0}
+.gArt{margin-right:0;width:145px}
+.gHero{padding-top:8px}
+#records{grid-template-columns:1fr}
+}
+@media(max-width:570px){
+#mainNav{margin:15px 0 0;width:100%}
+#mainNav a{flex:1;justify-content:center;padding:6px 8px;font-size:14px}
+.gHero{position:relative;gap:0;padding:6px 0 15px}
+.gArt{width:88px;height:64px;position:absolute;right:0;top:3px}
+.gHero p,.kicker{font-size:12px}
+.gHero h1{font-size:28px;margin:3px 0 6px}
+.gTabs{justify-content:space-between;width:100%;gap:0}
+.gTabs a{font-size:14px;gap:4px;padding:7px 10px}
+.gTop{gap:9px;padding-bottom:10px}
+#openGift{font-size:13px;padding:4px 10px;margin-left:auto}
+.gBoard>div,#records .gCard{padding:16px}
+.gPrompt .gSmall{font-size:12px}
+#gQuestion{font-size:18px;line-height:1.7}
+#gScene{margin-bottom:7px}
+#qTitle{font-size:16px}
+.gWord{padding:4px 0 8px}
+.answer{padding:10px;gap:9px;min-height:57px;font-size:15px}
+.answer b{flex-basis:25px;height:25px;font-size:13px}
+.tier{font-size:11px;padding:3px 6px}
+#answers{gap:10px;margin:12px 0}
+.gCard h3{font-size:17px}
+#gameRules{padding:13px}
+#giftForm input{flex-basis:100%}
+#giftForm button{width:100%}
+#quote.long{font-size:16px}
+}
+@media(max-width:355px){.gTabs a{font-size:13px;padding:6px 7px}.gArt{width:68px}.tier:before{display:none}.shareRow code{width:100%}.gHero h1{font-size:25px}.kicker{font-size:11px}}
+
+/* 收藏中的背景控制 */
+#wallTools,#wallActions,#wallViewBar,.wallPick,#previewWall{display:flex;align-items:center;gap:10px}
+#wallTools{position:sticky;top:8px;z-index:1;margin-top:17px;background:#fffef7;border:1.8px solid;border-radius:14px;padding:13px 18px;box-shadow:3px 3px var(--ink)}
+.wallTitle{flex:1}
+.wallTitle strong{font-size:17px}
+#wallCount{display:inline-block;font-size:12px;margin-left:8px;background:#ffea89;padding:1px 7px;border-radius:5px}
+#wallCount:empty{display:none}
+#wallActions button,#wallViewBar button,.wallPick{font-size:13px;border:1.5px solid var(--ink);padding:6px 13px;background:white;border-radius:8px;color:var(--ink)}
+#wallActions #previewWall,#wallViewBar #exitView{background:var(--yellow);gap:6px}
+.wallPick{margin-left:auto;padding:5px 10px;justify-content:center;min-width:96px;line-height:1.6}
+.wallPick[aria-pressed=true]{background:var(--leaf)}
+#records .gCard:has(.wallPick[aria-pressed=true]){box-shadow:3px 3px var(--ink),inset 0 0 0 3px #d5f7a3}
+#records .gCard{scroll-margin-top:116px}
+#wallViewer{position:fixed;inset:auto 0 max(24px,env(safe-area-inset-bottom));background:#fffef7;border:2px solid var(--ink);color:var(--ink);border-radius:14px;padding:10px 12px;box-shadow:3px 3px var(--ink);margin:0 auto;max-width:96vw}
+#wallViewer::backdrop{background:transparent}
+#wallViewBar strong{margin:0 6px}
+body{isolation:isolate}
+body:has(#wallViewer[open]){overflow:hidden}
+#quoteWall{position:fixed;inset:0;overflow:hidden;pointer-events:none;user-select:none;-webkit-user-select:none;z-index:-1;opacity:.22}
+#quoteWall:has(+ #wallViewer[open]){z-index:9;opacity:1;background:radial-gradient(#ddddd1 .8px,transparent .95px) 50% 0/16px 16px,#f8f8ef}
+body:has(#quoteWall:not([hidden])) :is(.intro,.gHero,#shelfTitle,#shelfInfo,footer){text-shadow:0 0 5px #f8f8ef,0 0 8px #f8f8ef,0 0 12px #f8f8ef}
+.wallTilt{position:absolute;left:50%;top:50%;font-size:clamp(19px,2.1vw,32px);line-height:1.4;font-weight:900;letter-spacing:.025em}
+.wallTrack,.wallStrip{display:flex;width:max-content}
+.wallTrack{position:absolute;animation:wallMove linear infinite;will-change:transform}
+.wallWord{position:relative;display:inline-block;white-space:nowrap;flex:none;margin-right:0;padding:0 3.7em 0 0}
+.wallWord:before,.wallWord:after{content:"";display:block;position:absolute}
+.wallWord.fx0{color:#367b79}
+.fx0:before,.fx0:after{background:#53a79a;border-radius:50%;width:.32em;height:.32em;right:1.95em;top:.55em}
+.fx0:after{transform:translate(.5em,-.24em) scale(.58)}
+.wallWord.fx1{color:#2364c9;text-shadow:-.09em .09em #a7d7ff,-.17em .17em #d0e6fe}
+.fx1:before,.fx1:after{right:1.5em;top:.39em;width:.41em;height:.41em;border:solid #419dff;border-width:.14em .14em 0 0;transform:skewX(-12deg) rotate(45deg)}
+.fx1:after{right:2.05em;opacity:.5}
+.wallWord.fx2{color:#8340c9;text-shadow:0 0 .45em #d7aaff}
+.fx2:before,.fx2:after,.fx3:before,.fx3:after{right:1.6em;top:.24em;width:.89em;height:.89em;background:#a164ec;clip-path:polygon(50% 0,62% 37%,100% 50%,62% 63%,50% 100%,38% 63%,0 50%,38% 37%);animation:wallStar 2.9s ease-in-out infinite alternate}
+.fx2:after,.fx3:after{right:1.24em;top:.1em;width:.42em;height:.42em;animation-delay:-1.6s}
+.wallWord.fx3{color:#bf6600;background:linear-gradient(108deg,#b55100 15%,#e79103 34%,#ffca30 44%,#ffed8e 49%,#ffba0c 54%,#c56300 67%,#b55100 85%) 0 0/250% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:.022em #b46200;animation:wallGold 5.4s linear infinite}
+.fx3:before,.fx3:after{background:#f6a000}
+.fx3:before{width:1.12em;height:1.12em;top:.12em;clip-path:polygon(50% 0,61% 35%,90% 10%,65% 40%,100% 50%,65% 60%,90% 90%,60% 65%,50% 100%,40% 65%,10% 90%,35% 60%,0 50%,35% 40%,10% 10%,39% 35%)}
+.wallTrack:nth-child(even) .wallWord{animation-delay:-2.6s}
+#quoteWall.still *,#quoteWall.still :before,#quoteWall.still :after{animation-play-state:paused}
+@keyframes wallMove{from{transform:translate(-50%,-50%)}to{transform:translate(0,-50%)}}
+@keyframes wallStar{from{transform:scale(.62) rotate(-15deg);opacity:.54}to{transform:scale(1.12) rotate(28deg);opacity:1}}
+@keyframes wallGold{from{background-position:166.66667% 0}to{background-position:0 0}}
+@media(max-width:700px){
+  #wallTools{flex-wrap:wrap;gap:7px 10px;padding:10px 12px}
+  #wallActions{width:100%;gap:8px}
+  #wallActions button{flex:1;padding:5px 8px;justify-content:center}
+  #wallHint{font-size:12px}
+  .wallArt{width:33px;height:33px}
+  .wallTitle strong{font-size:15px}
+  #records .gCard{scroll-margin-top:146px}
+  .wallPick{font-size:12px;padding:5px 7px;min-width:84px}
+  #wallViewBar{gap:7px;font-size:14px}
+  #wallViewBar button{padding:6px 9px}
+  #quoteWall{opacity:.18}
+}
+@media(max-width:370px){#records .gInfo:has(.wallPick){gap:5px;font-size:11px}.wallArt{display:none}}
+@media print{#quoteWall,#wallTools,.wallPick,#wallViewer{display:none!important}}
+/* 挑战止 */
+</style></head>
+<body>
+<header><div class="wrap top"><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDQ4IDQ4IiBmaWxsPSJub25lIj4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTcgMjQgMjQpIiBzdHJva2U9IiMxOTFhMTciIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CjxyZWN0IHg9IjQiIHk9IjUiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSIjMTkxYTE3IiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iMyIgeT0iMi43IiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSIxMSIgZmlsbD0iI2ZmZGEzMyIgc3Ryb2tlLXdpZHRoPSIyLjYiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoMTUgMjMgMjIpIiBzdHJva2Utd2lkdGg9IjIuNSI+CjxwYXRoIGQ9Ik0xOCAxMGgxMG0tOSAwdjlMMTEgMzFxLTEgNCAzIDRoMThxNCAwIDMtNGwtOC0xMnYtOVoiIGZpbGw9IiNmZmZlZjAiLz4KPHBhdGggZD0iTTE2IDI0YzMtMiA2IDMuMiAxNC0uNWw1IDhRMzYgMzUgMzIgMzVIMTRxLTQgMC0zLTNaIiBmaWxsPSIjMWUyMDFhIi8+CjxwYXRoIGQ9Ik0xOSAyOXYuMW03IDF2LjEiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzLjIiLz4KPC9nPjwvZz48cGF0aCBkPSJNMTAgMTVoNW0tMi41LTIuNXY1IiBzdHJva2U9IiMxOTFhMTciIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4K" alt="">AI 味实验室</div><span class="muted">仅在本机处理</span></div></header>
+<main class="wrap">
+<!-- 挑战起 -->
+<div id="quoteWall" aria-hidden="true" hidden></div>
+<dialog id="wallViewer" aria-label="动态背景预览">
+<div id="wallViewBar"><strong>背景预览</strong><button type="button" class="motionSwitch">暂停</button><button type="button" id="exitView">退出预览</button></div>
+</dialog>
+<nav id="mainNav" aria-label="站内导航">
+<a href="#write" id="navWrite">加密与还原</a>
+<a href="#play" id="navPlay"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><g fill="#ffda36" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 2 3.3 6.3 7 .9-5.2 5 1.4 7-6.5-3.3-6.5 3.3 1.4-7-5.2-5 7-.9Z"/></g></svg>猜梗挑战</a>
+</nav>
+<div id="game" hidden>
+<div class="gHero">
+<div><div class="kicker">2026 秋冬刊 <i></i> 10 – 12 月</div>
+<h1>这句 <mark>什么梗</mark>？</h1>
+<p>读 AI 味密文，选出藏在里面的原句。每题只有一次机会。</p></div>
+<svg class="gArt" width="192" height="126" viewBox="0 0 192 126" aria-hidden="true">
+<g stroke="#20211c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-13 82 60)"><rect x="29" y="21" width="97" height="78" rx="10" fill="#20211c"/><rect x="25" y="15" width="97" height="78" rx="10" fill="#d5f7a3"/><path d="M44 38h44M44 52h25M44 66h40" fill="none"/></g>
+<g transform="rotate(10 123 72)"><path d="M82 26h73q12 0 12 12v50q0 12-12 12h-30l-14 17-6-17H82q-12 0-12-12V38q0-12 12-12Z" fill="#20211c"/><path d="M77 20h73q12 0 12 12v50q0 12-12 12h-30l-14 17-6-17H77q-12 0-12-12V32q0-12 12-12Z" fill="#ffdc39"/>
+<rect x="76" y="34" width="75" height="46" rx="19" fill="#20211c"/><g stroke="#fff" stroke-width="6"><path d="M93 50v11M110 50v11"/></g>
+<path stroke="#ffdc39" stroke-width="4" fill="none" d="M125 52q0-9 8-9c8 0 8 10 3 12l-4 3v2m0 7v.5"/></g><path d="M163 10l-2 8m19-2-9 7m15 11-9 1M17 66l-3 9-9 3 9 3 3 9 3-9 9-3-9-3Z" fill="#fff"/>
+</g></svg>
+</div>
+<div class="gTop" id="gTop">
+<div class="gTabs"><a href="#play" id="playTab">挑战</a><a href="#saved" id="savedTab">我的收藏 <b id="ns">0</b></a><a href="#missed" id="missedTab">错过的 <b id="nm">0</b></a></div>
+<button type="button" id="openGift" aria-expanded="false" aria-controls="giftForm"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11v10h16V11M2 7h20v5H2zM12 7v14M12 7C1 8 5-3 12 7c7-10 11 1 0 0Z"/></svg>输入礼包码</button>
+</div>
+<form id="giftForm" hidden><label for="giftCode">领取朋友分享的题目</label><input type="text" id="giftCode" autocomplete="off" placeholder="输入 GW- 开头的礼包码或链接" maxlength="256"><button type="submit" class="action">打开题目</button><p id="giftError" role="alert" hidden></p></form>
+<p id="noStore" class="bad" hidden>浏览器阻止了本地保存，离开页面后答题记录可能丢失。</p>
+<div id="stage">
+<div class="gBoard">
+<div class="gPrompt">
+<div class="gLine"><strong id="roundNo"></strong><span id="roundType"></span></div>
+<div class="gProgress"><div id="progressFill"></div></div>
+<div class="gWord"><span id="gScene"></span><h2 id="gQuestion" tabindex="-1"></h2></div>
+<div class="gLine gSmall"><span>AI 味密文 · 优先相近场景</span><span id="remaining"></span></div>
+</div>
+<div class="gAnswers">
+<h2 id="qTitle">猜猜原句是哪一句？</h2>
+<div id="answers"></div>
+<div id="outcome" aria-live="polite"></div>
+<p class="gSmall" id="reminder">答对收下三句，答错只收你选的那句。选中即提交。</p>
+</div>
+</div>
+</div>
+<div id="shelf" hidden>
+<div class="gLine"><h2 id="shelfTitle"></h2><select id="tierFilter" aria-label="按品质筛选"><option value="">全部品质</option></select></div>
+<p class="gSmall" id="shelfInfo"></p>
+<div id="wallTools" hidden>
+<svg class="wallArt" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+<g stroke="#20211c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<rect x="3" y="6" width="32" height="29" rx="7" fill="#ffda36" transform="rotate(-9 19 20)"/>
+<path d="m10 19 11-5m-10 11 17-8m-9 11 9-4"/>
+<path d="m31 1 2.5 6.5L39 10l-5.5 2-2.5 6-2-6-6-2 6-2.5Z" fill="white"/></g></svg>
+<div class="wallTitle"><strong>动态背景</strong><b id="wallCount" aria-live="polite"></b>
+<p id="wallHint" class="gSmall">点卡片上的「加入背景」，可以多选。</p></div>
+<div id="wallActions" hidden>
+<button type="button" id="previewWall"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>预览</button>
+<button type="button" class="motionSwitch">暂停</button>
+<button type="button" id="clearWall" aria-label="清空背景，保留所有收藏">清空背景</button>
+</div>
+</div>
+<div id="records"></div>
+</div>
+<details id="gameRules"><summary>品质、礼包码和答题记录</summary>
+<p>每道题都来自近期流传的梗。我们结合原句和出现的场景写成一条 AI 味线索，再把原句编码进文字。答案和出处在提交后揭晓。月份指近期传播或收录时间。</p>
+<div id="legend"></div><p>从圈内用语、平台热梗、跨圈传播到广泛流行，按传播范围、二创数量和榜单收录情况人工分档。品质只描述知名度，和答对概率无关。</p>
+<p>答对时，三个选项都加入收藏。答错时，只收藏你选的那句，另外两句里还没收藏的会出现在「错过的」。同一句只收藏一次，在其他题里拿到后会自动移出「错过的」。</p>
+<p>在「我的收藏」中选一句或多句加入全站背景。小众有青色墨点，热门带蓝色拖影，出圈有紫色星芒，现象级带金色流光。点击「已加入」可单独移出，清空背景会保留全部收藏。</p>
+<p>每句话有一个固定礼包码。朋友打开分享链接或输入码，就能挑战这道题。已答过的题只显示结果，不能重答。</p>
+<p>本页只在当前浏览器保存题号、选项、作答、进度和背景设置。不同设备不互通，清除网站数据会丢失记录。原话输入框中的内容不会写入题库。</p>
+</details>
+</div>
+<!-- 挑战止 -->
+<div id="writer">
+<div class="intro"><div><h1>把原话藏进<mark>另一句话</mark>里</h1><p>选一种网络风格，或自己写一句给朋友看的话。</p></div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzODYgMTg4IiB3aWR0aD0iMzg2IiBoZWlnaHQ9IjE4OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8cGF0dGVybiBpZD0ibWVzaCIgd2lkdGg9IjUiIGhlaWdodD0iNSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcGF0dGVyblRyYW5zZm9ybT0icm90YXRlKDI1KSI+CiAgICAgIDxjaXJjbGUgY3g9IjEuNiIgY3k9IjEuNiIgcj0iMS4wNSIgZmlsbD0iIzI4MjkyMCIvPgogICAgPC9wYXR0ZXJuPgogICAgPGNsaXBQYXRoIGlkPSJob29kIj48cGF0aCBkPSJNMTI4IDEyNEMxMDUgOTUgMTEzIDQ3IDE0OCAyNEMxNzcgNSAyMjUgMyAyNjAgMjFDMjk3IDM5IDMxNSA4NCAzMDUgMTIyTDI5OSAxMzdRMzI5IDE0OSAzMzkgMTkxSDg2UTkyIDE0OCAxMjggMTI0WiIvPjwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImJvdHRsZSI+PHBhdGggZD0iTTI1IDBWMzRMMiA3MkMtMiA4MCAyIDg2IDEwIDg2SDY2Qzc0IDg2IDc4IDgwIDc0IDcyTDUxIDM0VjBaIi8+PC9jbGlwUGF0aD4KICA8L2RlZnM+CiAgPGcgc3Ryb2tlPSIjMTkxYjE3IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgogICAgPGcgc3Ryb2tlLXdpZHRoPSIyLjgiPgogICAgICA8cGF0aCBkPSJtMzQyIDQ4IDMxLTE5LTE1IDE5IDE4IDQtMzYgMTYgMTYtMTZaIiBmaWxsPSIjZmZkYTM0Ii8+CiAgICAgIDxwYXRoIGQ9Ik0zMjQgODNxMTItMiAyMCA1TTMyMSA5NWwxMSA1TTExNyA0OGwtNy05TTEzMiAzMmwtMy0xMiIgc3Ryb2tlLXdpZHRoPSIzLjYiLz4KICAgICAgPHBhdGggZD0iTTI0IDExMXEyIDEwIDEwIDExLTkgMS0xMCAxMS0xLTEwLTEwLTExIDktMSAxMC0xMVoiIGZpbGw9IiNmZmRhMzQiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgICA8cGF0aCBkPSJNMzU4IDExOHExIDEyIDEyIDE0LTExIDEtMTIgMTItMi0xMS0xMi0xMiAxMC0yIDEyLTE0WiIgZmlsbD0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KICAgICAgPHBhdGggZD0iTTM1IDg2cS0yMS02LTI3IDRtMjkgNi0xNSAzIiBzdHJva2Utd2lkdGg9IjMuNCIvPgogICAgPC9nPgogICAgPHBhdGggZD0iTTEyOCAxMjRDMTA1IDk1IDExMyA0NyAxNDggMjRDMTc3IDUgMjI1IDMgMjYwIDIxQzI5NyAzOSAzMTUgODQgMzA1IDEyMkwyOTkgMTM3UTMyOSAxNDkgMzM5IDE5MUg4NlE5MiAxNDggMTI4IDEyNFoiIGZpbGw9IiNmZmRhMzQiIHN0cm9rZS13aWR0aD0iNC42Ii8+CiAgICA8ZyBjbGlwLXBhdGg9InVybCgjaG9vZCkiIHN0cm9rZT0ibm9uZSI+CiAgICAgIDxwYXRoIGQ9Ik0yNjYgMTljMjIgMTggMzEgNjYgMTMgMTA0bC0xMiAxOCAyOSAxNC0xNCAzM2g3MFYxN1oiIGZpbGw9IiNmNGFiMDkiLz4KICAgICAgPHBhdGggZD0iTTI3MyAyNGMyOSAyOSAyNyA5OCAwIDExNXE0NyAyNCAzMyA1OGgzOVYzOVoiIGZpbGw9InVybCgjbWVzaCkiIG9wYWNpdHk9Ii41NCIvPgogICAgICA8cGF0aCBkPSJNMTQxIDEyM2M0MSAyMiA5MyAyMSAxMTcgMTItNCAxNS0zNSAyNy01OSAyOGwtMzMgMjhoLTc0WiIgZmlsbD0iI2U5YTIwOCIvPgogICAgICA8cGF0aCBkPSJNMTQyIDEzNGMxMiA5IDI2IDE1IDQxIDE3TDE2MSAxOTloLTQ5WiIgZmlsbD0idXJsKCNtZXNoKSIgb3BhY2l0eT0iLjY1Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xMzggNTlxMTEtMjggNDctMzNNMjAzIDI0bDYgLjMiIHN0cm9rZT0iI2ZmZjliZiIgc3Ryb2tlLXdpZHRoPSI3LjIiLz4KICAgICAgPHBhdGggZD0iTTIxOCAxMGMzMCA3IDQxIDE4IDQ0IDM0IiBzdHJva2U9IiMyMTI1MWIiIHN0cm9rZS13aWR0aD0iMi45IiBzdHJva2UtZGFzaGFycmF5PSI1IDUiLz4KICAgIDwvZz4KICAgIDxwYXRoIGQ9Ik0zMDAgMTMzcS04IDExLTI2IDE1bTE2LTkgOS05TTE3OSAxNjJsLTEyIDMxbTI2LTMwLTEwIDMxTTMwMSAxNzBsOCAxOSIgc3Ryb2tlLXdpZHRoPSIzLjQiLz4KICAgIDxnIHRyYW5zZm9ybT0icm90YXRlKC04IDIwNiA4OCkiPgogICAgICA8cGF0aCBkPSJNMTQwIDU3YzE0LTEyIDg4LTE4IDExNS01IDE2IDggMjMgNDEgMTEgNjEtMTAgMTctMTA1IDI0LTEyOSA1LTE3LTEzLTE1LTQ5IDMtNjFaIiBmaWxsPSIjZmFmOGVkIiBzdHJva2Utd2lkdGg9IjQiLz4KICAgICAgPHBhdGggZD0iTTE0NiA2NGMxNi0xMiA4NC0xNSAxMDUtNSAxMSA2IDE1IDM0IDUgNDktMTEgMTItODkgMTgtMTExIDQtMTMtOC0xMi00MCAxLTQ4WiIgZmlsbD0iIzIyMjYyNSIgc3Ryb2tlLXdpZHRoPSIzLjgiLz4KICAgICAgPHBhdGggZD0iTTE0NCAxMDBjLTQtMjAgMS0zMSAxNS0zMyAyNi02IDQ5LTQgNjUtNC0yNSA4LTU2IDIxLTgwIDM3WiIgZmlsbD0iIzNhNDI0MSIgc3Ryb2tlPSJub25lIi8+CiAgICAgIDxwYXRoIGQ9Ik0xNDcgODFxMi0xMCAxNS0xMW04LTEgNS0uNCIgc3Ryb2tlPSIjZWRmNmYyIiBzdHJva2Utd2lkdGg9IjMuMiIvPgogICAgICA8cGF0aCBkPSJNMjExIDExNWw0OS0yOS0xIDgtMzEgMTlaIiBmaWxsPSIjNGI1MTUwIiBzdHJva2U9Im5vbmUiLz4KICAgICAgPHBhdGggZD0iTTE2NSA4NHYxMW00NS0xNHYxMSIgc3Ryb2tlPSIjZmZmZmVlIiBzdHJva2Utd2lkdGg9IjEwLjUiLz4KICAgICAgPHBhdGggZD0ibTIyMSAxMDQgNi00bTEgNCA2LTRtLTg0IDUgNS00IiBzdHJva2U9IiNmZmFlODEiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xNTcgMTI3cS0yLTEzIDEyLTE4IDE4LTggMzEgMWwyMSAxNCAxIDI0LTE4IDExLTM5LTRjLTgtNC0xMC0xNy04LTI4WiIgZmlsbD0iIzUzNTk1NSIgc3Ryb2tlLXdpZHRoPSIzLjYiLz4KICAgICAgPHBhdGggZD0iTTE1OSAxMzNxMjUtMTEgNDcgMGwxNiA0djExbC0xOCAxMS0zOS00WiIgZmlsbD0iIzMxMzczNSIgc3Ryb2tlPSJub25lIi8+CiAgICAgIDxnIHN0cm9rZS13aWR0aD0iMi43Ij4KICAgICAgICA8cmVjdCB4PSIxNDQiIHk9IjExNiIgd2lkdGg9IjI0IiBoZWlnaHQ9IjMwIiByeD0iOCIgZmlsbD0iIzQ1NGI0OSIgdHJhbnNmb3JtPSJyb3RhdGUoLTE5IDE1NiAxMzEpIi8+CiAgICAgICAgPHBhdGggZD0ibTE0NiAxMzAgMTktNm0tMTkgMTMgMTgtNiIvPgogICAgICAgIDxwYXRoIGQ9Ik0yMDggMTIxcTItNyA3LTdsMTcgM3E4IDEgNiA4bC01IDIzcS0yIDYtNyA1bC0xNy0zcS02LTEtNS04WiIgZmlsbD0iIzRjNTM1MCIvPgogICAgICAgIDxwYXRoIGQ9Im0yMTEgMTIyIDI0IDVtLTI1IDMgMjQgNW0tMjYgMiAyNCA1bS0yNiAyIDI0IDUiLz4KICAgICAgPC9nPgogICAgICA8cmVjdCB4PSIxNjIiIHk9IjExOCIgd2lkdGg9IjQyIiBoZWlnaHQ9IjM3IiByeD0iMTUiIGZpbGw9IiNlM2U1ZGIiIHN0cm9rZS13aWR0aD0iMy40Ii8+CiAgICAgIDxyZWN0IHg9IjE2NCIgeT0iMTIxIiB3aWR0aD0iMzIiIGhlaWdodD0iMzEiIHJ4PSIxMyIgZmlsbD0iI2ZmYmYxZSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICAgIDxwYXRoIGQ9Ik0xNzEgMTMxaDE4bS0xOSA2aDIwbS0xOCA2aDE1IiBzdHJva2Utd2lkdGg9IjMuMSIvPgogICAgPC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQ2IDE0OSkgcm90YXRlKDExKSI+CiAgICAgIDxyZWN0IHdpZHRoPSI0MSIgaGVpZ2h0PSIzMSIgcng9IjYiIGZpbGw9IiMxNzFhMTYiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgICA8ZyBmaWxsPSIjZmZkYjMxIiBzdHJva2U9Im5vbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwLjUgMTUuNSkiPgogICAgICAgIDxjaXJjbGUgcj0iMi42Ii8+CiAgICAgICAgPHBhdGggaWQ9ImJsYWRlIiBkPSJNLTIuMS0zLjVsLTQuMS03YTEyIDEyIDAgMCAxIDEyLjQgMGwtNC4xIDdhNC4zIDQuMyAwIDAgMC00LjIgMFoiLz4KICAgICAgICA8dXNlIGhyZWY9IiNibGFkZSIgdHJhbnNmb3JtPSJyb3RhdGUoMTIwKSIvPjx1c2UgaHJlZj0iI2JsYWRlIiB0cmFuc2Zvcm09InJvdGF0ZSgyNDApIi8+CiAgICAgIDwvZz4KICAgIDwvZz4KICAgIDxwYXRoIGQ9Ik04NSAxNDljMzUtNSA2MCA5IDY2IDQ2SDYzWiIgZmlsbD0iI2ZmZDQzMyIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgICA8cGF0aCBkPSJNMTAwIDE2NWMxOC0xIDI1IDkgMjcgMjVIODNaIiBmaWxsPSIjZjJhODBiIiBzdHJva2U9Im5vbmUiLz4KICAgIDxwYXRoIGQ9Ik0xMTcgMTY5cTEzIDQgMTcgMTltLTQ5LTIycTE1LTUgMjEgMSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8cGF0aCBkPSJNNTEgMTQyYy0yLTE2IDYtMjkgMjYtMzBsMjctNmMxNi0yIDIwIDkgMTcgMTktMyAxMy01IDIwLTE2IDI2bC02IDE4LTMzIDdaIiBmaWxsPSIjMzEzNDMxIiBzdHJva2Utd2lkdGg9IjMuOCIvPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTIgNjUpIHJvdGF0ZSgtMTQgMzggNDMpIj4KICAgICAgPHBhdGggZD0iTTI1IDBWMzRMMiA3MkMtMiA4MCAyIDg2IDEwIDg2SDY2Qzc0IDg2IDc4IDgwIDc0IDcyTDUxIDM0VjBaIiBmaWxsPSIjZjVmZmZlIiBzdHJva2Utd2lkdGg9IjMuOCIvPgogICAgICA8ZyBjbGlwLXBhdGg9InVybCgjYm90dGxlKSI+CiAgICAgICAgPHBhdGggZD0iTTQ1IDV2MzJsMjMgNDNILTR2MTBoODVMNTEgNFoiIGZpbGw9IiNiY2RlZDgiIHN0cm9rZT0ibm9uZSIvPgogICAgICAgIDxwYXRoIGQ9Ik0tMSA0NnExOS0xMyA0MiAwYzExIDUgMTkgNCAyOSAzbDkgMzctODMgNFoiIGZpbGw9IiNiNGY1NTUiIHN0cm9rZS13aWR0aD0iMi42Ii8+CiAgICAgICAgPHBhdGggZD0iTS0yIDYwYzI0LTkgNTAgMTggNzMgMWw4IDI0LTgzIDRaIiBmaWxsPSIjNzlkYzQ1IiBzdHJva2U9Im5vbmUiLz4KICAgICAgICA8cGF0aCBkPSJtNTEgNTMgMTUgMjUtNDkgNCA0NiA0IDEyLTQtMTYtMzBaIiBmaWxsPSIjNTRjMTNmIiBzdHJva2U9Im5vbmUiLz4KICAgICAgICA8cGF0aCBkPSJNMzUgMTh2MTVtLTYgMTgtOSAxNiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUuNiIvPgogICAgICAgIDxwYXRoIGQ9Ik00NCAyM2g4bS02IDZoNm0tNyA2aDciIHN0cm9rZS13aWR0aD0iMi4yIi8+CiAgICAgICAgPGNpcmNsZSBjeD0iNDEiIGN5PSI1NyIgcj0iNC4zIiBmaWxsPSIjZWJmZmJiIiBzdHJva2Utd2lkdGg9IjEuNiIvPgogICAgICAgIDxjaXJjbGUgY3g9IjMxIiBjeT0iNzAiIHI9IjMuMiIgZmlsbD0iI2RkZmY5ZiIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgICAgICA8Y2lyY2xlIGN4PSI1MCIgY3k9IjcyIiByPSIxLjQiIGZpbGw9IiMyMDI1MWYiLz4KICAgICAgPC9nPgogICAgICA8cGF0aCBkPSJNMjUgMFYzNEwyIDcyQy0yIDgwIDIgODYgMTAgODZINjZDNzQgODYgNzggODAgNzQgNzJMNTEgMzRWMFoiIHN0cm9rZS13aWR0aD0iMy44Ii8+CiAgICAgIDxyZWN0IHg9IjIwIiB5PSItMiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjEwIiByeD0iNCIgZmlsbD0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzLjMiLz4KICAgIDwvZz4KICAgIDxwYXRoIGQ9Ik01MyAxMTljLTctMi0xNCAxMC04IDE0LTYgMy03IDExLTIgMTUtNCA2LTEgMTEgNiAxNSAyMiAxMCAzMiA4IDM2LTEgMy01LTItOS0xMS0xMiAxMC01IDYtMTMtMi0xNiA1LTYtMS0xMi0xOS0xNVoiIGZpbGw9IiMzNDM3MzQiIHN0cm9rZS13aWR0aD0iMy43Ii8+CiAgICA8cGF0aCBkPSJtNDUgMTMzIDI3IDFtLTI5IDE0IDMwIDJNNTMgMTI0bDcgMW0tMTEgMTMgMTAgLjNtLTEwIDE0IDggLjYiIHN0cm9rZS13aWR0aD0iMi44Ii8+CiAgICA8cGF0aCBkPSJNNTMgMTI1bDggMW0tMTIgMTMgMTAgLjNtLTEwIDE0IDggLjYiIHN0cm9rZT0iIzczN2E3MiIgc3Ryb2tlLXdpZHRoPSIyLjMiLz4KICAgIDxwYXRoIGQ9Ik0xMTQgMTA5cS0xMy00LTE1IDhsLTQgMTJjLTIgMTEgOCAxNiAxNCAxMGw3LTEwIiBmaWxsPSIjMzczYTM3IiBzdHJva2Utd2lkdGg9IjMuNSIvPgogICAgPHBhdGggZD0ibTEwNSAxMTctMyA5IiBzdHJva2U9IiM4MDg3N2QiIHN0cm9rZS13aWR0aD0iMi44Ii8+CiAgICA8ZyBmaWxsPSIjYjBmMzUyIiBzdHJva2Utd2lkdGg9IjIuNyI+CiAgICAgIDxwYXRoIGQ9Ik02MiA1MUMzOCA1NCA0MyAzNCA1MSAzNGMtMy05IDMtMTUgMTItMTAgNS0xMiAyNS02IDE5IDggMTcgMyA4IDIwLTMgMTctMiA5LTEzIDEwLTE3IDJaIi8+CiAgICAgIDxjaXJjbGUgY3g9IjM5IiBjeT0iMTciIHI9IjYuOCIvPjxjaXJjbGUgY3g9Ijk4IiBjeT0iMTIiIHI9IjMuNiIvPgogICAgICA8Y2lyY2xlIGN4PSI5OSIgY3k9IjQ1IiByPSI0LjUiLz4KICAgICAgPHBhdGggZD0iTTU2IDMzcTMtNiA4LTRtNi00IDQgMSIgc3Ryb2tlPSIjZWVmZmJjIiBzdHJva2Utd2lkdGg9IjMuMiIvPgogICAgPC9nPgogICAgPHBhdGggZD0iTTIwIDQ2djE3bS04LjUtOC41aDE3TTMwOSAxMXYxOW0tOS41LTkuNWgxOSIgc3Ryb2tlLXdpZHRoPSIzLjUiLz4KICA8L2c+Cjwvc3ZnPgo=" alt=""></div>
+<div class="board">
+<section>
+<div class="row"><h2><label for="plain">想说的原话</label></h2>
+<button id="goRead" class="link">已有密文，去解密 ↓</button></div>
+<textarea id="plain" rows="4" placeholder="在这里输入或粘贴你的原话…" autocomplete="off" spellcheck="false" aria-describedby="plainCount"></textarea>
+<div class="row space"><span id="plainCount" class="muted"></span><button class="light" id="clear">清空原话</button></div>
+<div id="plainTip" hidden><span id="plainLabel"></span><button id="openCipher">去还原 ↓</button></div>
+<div class="voiceRow"><label for="voiceStyle">密文风格</label><select id="voiceStyle"></select>
+<button id="customVisibleMode" type="button" aria-pressed="false" aria-controls="customVisibleBox">自定义可见文字</button></div>
+<div id="customVisibleBox" hidden>
+<div class="row"><label for="customVisible">对方看到的文字</label><button id="clearCover" class="light">清空正文</button></div>
+<textarea id="customVisible" rows="3" spellcheck="false" autocomplete="off" placeholder="写一句想让对方看到的话，支持换行和表情…" aria-describedby="visibleLimit"></textarea>
+<p class="muted" id="visibleLimit">短句版会把原话藏在不可见字符里，保留你写的正文。</p></div>
+<div id="xqcPanel" hidden>
+<div class="preference"><label><input type="checkbox" id="xqcReadable" role="switch" aria-describedby="xqcHint" autocomplete="off">让 AI 读懂原意</label><span class="muted">xQc 专属</span></div>
+<p id="xqcHint" class="muted" role="status"></p></div>
+<div class="preference" id="preferences">
+<label><input type="checkbox" id="preferSimilar" role="switch" checked aria-describedby="sceneHint">优先相近场景</label>
+<span id="sceneDetect" role="status"></span>
+</div>
+<p id="sceneHint" class="muted"></p>
+<details id="signals" hidden><summary id="signalSummary"></summary><p id="signalDetail"></p></details>
+<div class="actions">
+<button id="encrypt" class="action"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 1 1 10 0v3M12 15v2"/></svg>生成密文</button>
+<span class="muted tip-mute">Ctrl + Enter</span></div>
+<p id="inputError" class="bad" role="alert" hidden></p>
+</section>
+<section class="out">
+<div class="row"><h2>密文预览</h2><div class="tab" role="group" aria-label="密文格式"><button id="short" aria-pressed="true">短句版</button><button id="portable" aria-pressed="false">兼容版</button></div></div>
+<p id="xqcWarning" hidden role="status"></p>
+<div id="quote" class="empty" aria-live="polite"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="#26271e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="m9 9 29-2 2 26-17 1-8 7-.6-6L7 35Z" fill="#ffdc3c"/><path d="M18 23h.1m6-1h.1m6 0h.1" stroke-width="3.8"/><path d="m36 2 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="white"/></svg>生成后，密文会出现在这里</div>
+<div id="meta" hidden><div class="row wrap-line"><span><span id="verified">✓ 已逐字回读</span><span class="muted" id="count"></span></span><button id="editCover">编辑正文</button></div></div>
+<div class="actions">
+<button class="action" id="copy" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/></svg>复制密文</button>
+<button class="action secondary" id="check" disabled>试试解密 ↓</button>
+<button class="link" id="swap" disabled>换个话题</button></div>
+<p class="note" id="modeTip"></p>
+</section>
+</div>
+<section id="read">
+<div class="row"><h2><label for="in">解密还原</label></h2><button id="clearRead" class="light">清空密文</button></div>
+<textarea id="in" rows="2" placeholder="在这里粘贴完整密文，无需填写原话…" spellcheck="false" autocomplete="off"></textarea>
+<div id="readHint" role="status" hidden><span id="readLabel"></span><button id="asPlain" hidden>作为原话生成密文 ↑</button></div>
+<div class="actions"><button id="decode" class="action">还原原话</button><span class="muted">自动识别密文格式</span></div>
+<p id="decodeMsg" role="alert" class="bad" hidden></p>
+<div id="decodeResult" hidden>
+<div class="row"><span id="status" class="ok"></span><button id="copyPlain" class="link">复制原话</button></div>
+<div id="decoded" role="status" dir="auto"></div></div>
+</section>
+<details class="explain" id="explain">
+<summary>一段短回复，怎么还原任意文字？</summary>
+<p>你可以直接写可见文字，或先选一种风格生成，再点“编辑正文”改写。改完请重新生成，复制时请保留全部字符。</p>
+<p>打开“优先相近场景”，页面会根据原话中的短语选择回复，换场景时优先考虑相关话题。关闭后只用通用回复。场景和 AI 味检测依靠本地规则，可能有偏差，无法判断文字来源。</p>
+<p>选 xQc 后，打开“让 AI 读懂原意”，点“复制密文”即可整段粘贴给 AI。默认的 AI 解码版在台词里写明解码方法，并把原话转成 Base64。能使用解码工具的 AI 可以取出原文，其他人也能解码。没有工具的 AI 可能读错或无法还原。</p>
+<p>切换到“台词直读”，页面会用本地规则改写语气。任何看到台词的人都能读出原意，部分原句会保留。AI 无需解码，但对复杂语境的理解可能有偏差。</p>
+<p>AI 味用话题词、前后顺序和两处近义表达记录 4 位数据，其余数据随密文传递。xQc 保留原意时只记录改过的部分，逐字还原时需要保留完整正文和编码。其余风格和自定义正文会把完整原话编码到不可见字符或兼容版编号里。</p>
+<p>短句版将数据写在标点后的不可见字符里，兼容版用可见编号。正文看上去很短，实际复制的字符数会随原话增加。截图、手打或转述短句会丢失数据。兼容版请保留完整编号。</p>
+<p>请把本页网址和完整密文一起发给对方。这里也能读上一版的短句和兼容版密文。网站会检查密文是否完整，浏览器文本框中的换行按单个换行符处理。原网站旧版的四行密文请用原网站解密。</p>
+</details>
+</div>
+<footer>原话只在本机处理。挑战记录保存在本浏览器。趣味编码无法保密，请勿传递敏感信息。</footer>
+</main>
+<div id="notice" role="status" hidden></div>
+<script>
+'use strict';
+// 自由输入实验 v5。场景只影响回复措辞，自由输入不依赖题库。
+// 每套含两种完整判断、一组同义开头和一组同义结尾。每个片段都可独立成句。
+const FlavorText = (() => {
+  const scenes = [
+    ['休息','好累|疲惫|撑不住|躺平|上班|请假|困了|心累|没力气|休息|加班|不想工作|下班',
+      ['你不需要先证明自己足够累，才有资格休息','休息这件事，不需要靠完成任务来换'],
+      ['今天的待办清单，','今天的任务，'],['只留一件就好','留一件最重要的就够了']],
+    ['复习','考试|考研|作业|复习|考场|试卷|成绩|错题|挂科|背书|分数|高考',
+      ['最后一轮复习，我会把错题排在新题前面','考前少错一道熟题，往往比多刷一道新题更划算'],
+      ['把错题发我，我帮你','如果你愿意，我可以帮你'],['挑出考前最值得看的三道题','筛出最值得再做一遍的三道题']],
+    ['表达','告白|喜欢你|暗恋|想你|想他|想她|在意|表白|没敢说|爱你|想见|心动',
+      ['你可以很在意一个人，也可以暂时不说','在意一个人，和准备好说出口，是两件事'],
+      ['写在备忘录里，','先把心里话写下来，'],['不发出去，也算一次表达','哪怕只给自己看，也是一种表达']],
+    ['开销','工资|余额|花完|消费|账单|花钱|预算|月光|生活费|省钱|开销|花光',
+      ['先别急着给自己贴上“乱花钱”的标签','有一类钱，花的时候你可能完全没感觉'],
+      ['打开账单，','翻翻上个月的账单，'],['看看哪些会员还在自动续费','查一下哪些订阅还在扣钱']],
+    ['出行','行程|旅游|出发|旅行|看海|爬山|露营|度假|景点|酒店|机票|高铁|徒步|海边|出游',
+      ['我会把“什么都不做”正式写进行程','这趟旅行，最值得保留的可能是那半天空白'],
+      ['如果你愿意，我可以','需要的话，我可以'],['给你排一版睡到自然醒也来得及的路线','帮你做一版不用赶时间的攻略']],
+    ['排查','程序|代码|编译|模型|接口|报错|算法|调试|服务器|bug|网页|网站|部署|开发|python|javascript|error|电脑',
+      ['先说结论，暂时不用重写整个模块','我会先把排查范围缩到最近一次改动'],
+      ['把第一条报错贴出来，','发我最先出现的那条错误信息，'],['我帮你定位到具体一行','我可以帮你追到出错的那一步']],
+    ['边界','工作|同事|老板|职场|会议|项目|汇报|领导|任务|需求|进度|绩效|面试|开会|辞职|回消息|交付|方案',
+      ['先让对方知道你收到了，再给自己留出确认的时间','这条回复只需要做到两件事，确认收到，说明下一步'],
+      ['可以直接回','我会把回复压成一句'],['“收到，我确认后给你一个具体时间。”','“收到，等时间定下来我就告诉你。”']],
+    ['情绪','难过|心情|焦虑|崩溃|压力|害怕|紧张|emo|烦|生气|委屈|孤独|伤心|哭|难受|不开心|沮丧',
+      ['你不必把情绪整理得很清楚，才值得被听见','有些感受，光是说出来就已经很不容易了'],
+      ['我们可以先从','如果你愿意，就从'],['最让你委屈的那一刻聊起','今天最难熬的那几分钟说起']],
+    ['邀约','见面|一起|周末|今晚|吃饭|喝茶|聚餐|约会|咖啡|看电影|几点|地址|路口|见你|等你|出门|在哪|碰头|见个面',
+      ['比起问“你什么时候有空”，给两个选项更好接话','想减少来回确认的次数，可以给两个具体选项'],
+      ['可以直接问','试着把问题换成'],['“周六下午和周日晚上，哪个更方便？”','“你看上午方便，还是下午方便？”']],
+    ['睡眠','晚安|失眠|睡觉|入睡|睡不着|熬夜|做梦|早睡|睡了|睡眠',
+      ['今晚可以把目标调低一点，闭眼休息也算数','睡意这件事，越是催自己，越容易有压力'],
+      ['先把手机放远一点，','不妨把手机放到伸手够不到的地方，'],['给自己十分钟，什么都不用做','留十分钟给自己，暂时什么都不做']],
+    ['安排','规划|计划|明天|今天|下周|安排|目标|截止|准备|打算|日程|待办|效率|分钟|拖延|deadline',
+      ['我会把第一步拆到五分钟就能做完','给自己设一个足够小的起点，往往更容易开始'],
+      ['如果你愿意，我可以','把待办发我，我帮你'],['分出今天必须做和可以推迟的事','挑出今天最值得先做的一件事']],
+    ['对话','聊天|朋友|关系|沟通|消息|同学|邻居|家人|相亲|打招呼|好久不见|在吗|你好|hello|打电话|联系',
+      ['比起问近况，我更建议分享一个具体的瞬间','想重新打开话题，一件小事就够了'],
+      ['可以发一句','你可以这样开场，'],['“今天路过那家店，突然想起你了。”','“今天又听到你以前分享的那首歌了。”']],
+    ['文案','写作|标题|文章|文案|海报|设计|文字|排版|作家|小说|创作|内容|公众号|视频|脚本|修改|改写',
+      ['这段文字里，最有力量的往往是最具体的那句','我更倾向于把最有画面感的一句话放在开头'],
+      ['如果你愿意，我可以','把原稿发我，我帮你'],['改一版更像你本人说话的文案','写一个保留原来语气的精简版']],
+    ['选择','纠结|选择|怎么办|要不要|决定|选哪|犹豫|放弃|考虑|值不值|可以吗|合适',
+      ['做决定之前，有个问题值得单独想一想','我会先把别人的期待从这道选择题里拿掉'],
+      ['如果不用向任何人解释，','假设没人会评价你的选择，'],['你最想选哪一个？','你会更倾向于哪个选项？']],
+    ['提醒','别忘|门卡|顺路|取件|包裹|快递|柜|送到|带上|路上|提醒|放到|伞|帮我拿|帮我带|记得|车站|钥匙|号楼|转交',
+      ['提醒里写清楚去哪儿、拿什么，就够了','提醒里最容易漏掉的，往往是具体位置'],
+      ['把地点和物品发我，我帮你','如果你愿意，我可以'],['整理成一条能直接转发的提醒','压缩成一句出门前扫一眼就能记住的话']],
+    ['改期','改期|推迟|延期|改到|挪到|改时间|提前到|晚点到|改成周|改成明天|改成后天|改在',
+      ['调整时间时，直接给出新的时间点会更好沟通','改时间的消息里，建议把新安排放在最前面'],
+      ['如果你愿意，我可以','把具体时间发我，我帮你'],['写一版可以直接发到群里的通知','拟一条简短又不失礼貌的改期消息']],
+    ['整理','资料|整理|文件|附件|文档|表格|目录|笔记|记录|备忘录|清单|数据|待确认|保存',
+      ['一份好用的清单，最好能让人一眼看出下一步该做什么','我会把需要你做决定的事项单独放在最前面'],
+      ['把资料发我，我帮你','如果你愿意，我可以'],['分成已确认和待确认两栏','整理成一份可以直接打勾的清单']],
+    ['梳理','',
+      ['我会先把最关键的那句话单独拎出来','如果只保留一句话，我会优先留下你的核心诉求'],
+      ['把背景补充给我，我帮你','如果你愿意，我可以'],['整理成一版能直接转发的消息','压缩成一条可以直接发出去的消息']],
+    ['提问','',
+      ['明确优先级之后，下一步就好判断了','先把最重要的事挑出来，后面的取舍就简单多了'],
+      ['如果只能解决一个问题，','假设这次只做一件事，'],['你最希望先改变什么？','你最想看到什么变化？']],
+    ['起步','',
+      ['先做出一个能用的版本，很多问题就会具体起来','我更建议先把第一版做小，给后面留出调整空间'],
+      ['如果你愿意，我可以','告诉我你的目标，我帮你'],['拆出今天就能完成的第一步','把第一步细化到现在就能动手的程度']],
+    ['确认','',
+      ['你补充的这个细节很关键，它会改变我的判断','我想把已经确定的部分和仍有疑问的部分分开看'],
+      ['我可以先帮你','如果你愿意，我可以帮你'],['列出还需要确认的两件事','梳理出接下来最值得追问的两个问题']],
+    // 已发出的密文依赖原有措辞。保留旧组的字面内容与位置，新组一律追加。
+    ['设计评审','设计评审|方案评审|需求评审|技术评审|评审意见|评审稿|待评审|设计走查|过设计|过方案|审稿意见|评审|评议|提审|审议|待定稿|design review|方案讨论',
+      ['“计划支持”和“已经支持”，在评审稿里要分清楚','建议把评审结论和实际进度分开写'],
+      ['我会把尚未定稿的部分','还在讨论的内容，可以先'],['单独列在“待确认”一栏','标成“拟采用”，等评审后再更新']],
+    ['开发交接','开发交接|技术交接|项目交接|工作交接|交接清单|转交开发|交给开发|交接文档|交接|接手|移交|交接人|后续开发|对接研发|handoff',
+      ['接手的人最想知道的，通常是从哪一步继续','一份好用的交接文档，开头就能看出下一步'],
+      ['我会在开头写清楚','可以先用一句话说明'],['下一步由谁接手','接下来要先确认哪件事']],
+    ['交付状态','交付状态|已交付|已经交付|尚未交付|待交付|交付物|未实现|已实现|尚未实现|功能上线|已经上线|还没上线|已完成|尚未完成|已落地|已经落地|未落地|已发布|尚未上线|完成情况|交付进度',
+      ['写进方案的功能，最好单独标明实现进度','“已交付”这三个字，建议留给能核实的结果'],
+      ['我会把进度分成','可以把当前状态拆成'],['“已完成”和“待确认”两栏','“已验证”和“待验证”两组']],
+    ['执行范围','仅用于|仅供|只供|只用于|仅限|只读|本轮|本次只|不改程序|不改代码|不动代码|不做修改|不要修改|无需修改|不启动|不执行|子代理|不涉及|暂不|范围说明|执行范围|不在范围内|仅做|只做分析',
+      ['把这次做到哪一步写清楚，后面会少很多来回','我建议在开头就说清楚这次工作的范围'],
+      ['可以把任务分成','我会把事项列成'],['“本次处理”和“后续再做”两栏','“这次要做”和“暂时不做”两组']],
+    ['技术选型','技术选型|技术选择|选型|技术路线|技术栈|备选方案|方案对比|选哪个框架|框架选择|架构设计|可行性|实现方案|可选方案|技术方案',
+      ['做技术选型时，我会先列出不能妥协的条件','比较方案之前，先把判断标准定下来'],
+      ['如果你愿意，我可以','把备选方案发我，我帮你'],['按同一组标准逐项比较','整理一张包含维护成本的对照表']],
+    ['验收测试','验收标准|验收条件|验收|回归测试|测试用例|单元测试|测试报告|冒烟测试|测试通过|复测|提测|联调|验收结果|复现步骤|预期结果|实际结果|测试环境|交付验收',
+      ['验收标准最好写到别人也能照着验证','判断功能能不能交付，先看预期结果能否复现'],
+      ['我会给每个用例补上','建议在每个测试项后写明'],['操作步骤和预期结果','复现条件和通过标准']],
+    ['需求澄清','需求澄清|需求分析|需求文档|功能需求|业务需求|用户故事|产品需求|功能点|产品经理|使用场景|需求变更|需求确认|需求范围|补充需求|新增功能|加个功能|加一个功能|prd',
+      ['我会先确认用户在哪一步遇到了困难','这条需求可以先用一个具体场景讲清楚'],
+      ['如果你愿意，我可以','把现有描述发我，我帮你'],['整理成一条能直接验收的需求','补上触发条件和预期结果']],
+    ['措辞说明','拟定|拟采用|拟议|建议稿|不能据此|不得据此|不代表|不等于|不能视为|以此为准|以实际为准|请勿理解|仅作参考|表述|措辞|免责声明|注意事项|不应视为|待确认事项|尚未确定',
+      ['这类说明里，一个动词就可能改变读者的理解','有个细节值得保留，建议和结论要让人一眼分得清'],
+      ['我会给还没确定的内容','可以给讨论中的事项'],['加上“暂定”两个字','单独标注“待确认”']],
+    ['进度同步','进度同步|同步进度|进度汇报|工作汇报|周报|日报|里程碑|进展如何|做到哪|进度如何|项目进展|排期|延期原因|进度更新|工作进展|项目进度|进度报告|现在到哪|汇报进度',
+      ['一份好读的进度更新，第一句就能看出变化','同步进度时，最值得写清楚的是还有什么卡点'],
+      ['我会把更新压成','可以把这段汇报写成'],['三行，分别说明进展、风险和下一步','两句，一句说进展，一句说需要的支持']],
+    ['会议纪要','会议纪要|会议记录|参会人|会议结论|会后跟进|会上讨论|会议要点|行动项|会上提到|讨论结果|会议决定|开完会|会议总结',
+      ['会议结束后，最容易漏掉的是谁来跟进','纪要里，已经拍板的事值得单独放一栏'],
+      ['我会在每条行动项后补上','建议给每项待办标出'],['负责人和截止时间','对接人和下次确认的时间']],
+    ['道歉','对不起|抱歉|不好意思|道歉|我错了|是我不对|我的错|让你久等|给你添麻烦|搞砸了|sorry',
+      ['一句具体的道歉，往往比一长串解释更有用','如果担心听起来像在找借口，可以把解释放到最后'],
+      ['我会先说清楚','可以先用一句话说明'],['自己哪里做得不妥','这件事给对方添了什么麻烦']],
+    ['感谢','谢谢|感谢|辛苦你|感激|多亏|帮大忙|太感谢|多谢|谢谢你|辛苦了|谢啦|thanks|thank you',
+      ['感谢里最打动人的，往往是只有你们知道的那个细节','想让这句谢谢更真诚，可以说得具体一点'],
+      ['不妨直接告诉对方，','可以在最后补一句，'],['那次帮忙让你少走了多少弯路','对方帮你解决了哪个难题']],
+    ['婉拒','婉拒|拒绝|去不了|来不了|没空|下次再约|没法参加|不能参加|不方便去|不想去|不太方便|推掉|不参加|抽不开身',
+      ['拒绝邀请时，理由说到自己舒服的程度就够了','如果还没确定下次的时间，可以先不给承诺'],
+      ['可以直接说','我会把回复写成'],['“谢谢你想到我，这次我就先不参加啦。”','“这次我去不了，祝你们玩得开心！”']],
+    ['约饭','约饭|吃什么|吃啥|去吃|火锅|烧烤|吃个饭|吃顿饭|一起吃|订餐厅|晚饭|午饭|吃饭吗|哪家店|下馆子|聚个餐',
+      ['约饭想快点定下来，给两家店通常就够了','比起问大家想吃什么，先定个范围更容易有回应'],
+      ['可以在群里问','我会把问题换成'],['“想吃辣的，还是找家清淡点的？”','“附近吃点简单的，还是去试试新店？”']],
+    ['途中','堵车|迟到|赶不上|快到了|到哪了|还在路上|马上到|已经出发|刚出门|到车站|地铁|到楼下|到门口|到了吗|等我一下|等我一会|接我|出发了',
+      ['等你的人可能更想知道还要多久','路上有变化，先报个大概时间就够了'],
+      ['如果时间还不确定，可以说','拿不准几点到的话，可以回'],['“我在路上了，快到时再跟你说。”','“你先忙，我到了给你发消息。”']],
+    ['催回复','催一下|催回复|催进度|一直没回|还没回|不回我|没回复|收到请回复|回复我|回我一下|尽快回复|给个答复|什么时候能给|确认一下收到|看到了吗|等你回复',
+      ['想让对方好回复，可以把要确认的事缩成一个问题','跟进消息时，最好先说清楚你在等哪一步'],
+      ['可以在结尾加一句','我会在最后补一句'],['“方便的话，告诉我大概什么时候能确认？”','“如果还需要时间，跟我说一声就好。”']]
+  ];
+  const end = str => /[。？！]$|[。？！]”$/.test(str) ? str : str+'。';
+  function reply(index,n) {
+    const [theme,,keys,left,right]=scenes[index];
+    const a=end(keys[n>>3]), b=end(left[(n>>1)&1]+right[n&1]);
+    return {theme,index,visible:(n&4)?b+a:a+b,keyword:keys[n>>3],reversed:!!(n&4),
+      x:(n>>1)&1,y:n&1,left:left[(n>>1)&1],right:right[n&1]};
+  }
+  const normalize=s=>s.replace(/\s/gu,'').replace(/,/g,'，').replace(/\./g,'。').replace(/\?/g,'？');
+  const byVisible=new Map();
+  for(let index=0; index<scenes.length; index++) {
+    for(let n=0;n<16;n++){
+      const r=reply(index,n),key=normalize(r.visible);
+      if(byVisible.has(key))throw Error('句式冲突 '+key);
+      byVisible.set(key,r);
+    }
+  }
+  function getNibble(r) {
+    const keys=scenes[r.index][2];
+    const intersection=[[0,1],[2,3]][r.x].filter(v=>[[0,2],[1,3]][r.y].includes(v));
+    return (keys.indexOf(r.keyword)<<3) | (Number(r.reversed)<<2) | intersection[0];
+  }
+  const themes=scenes.map(row=>row[0]);
+  const voices=Object.freeze([
+    ['ai','AI 味'],['chat','朋友群聊'],['forum','论坛老哥'],['comment','弹幕吐槽'],
+    ['social','小红书笔记'],['meme','发疯文学'],['cat','猫猫语'],['xqc','xQc']
+  ].map(([id,name])=>Object.freeze({id,name})));
+  // 每行是同一场景下的不同口吻。只存可见回复，用户的输入不依赖句库。
+  const phrases={
+    休息:['我先躺会儿啊，天塌了喊我','过来人说一句，活是干不完的，觉是真能补的。','电量 1%，后台还开着八个会','🌿 下班仪式感｜手机静音，先躺十分钟','谁把周一设成每周刷新的啊！！','不干了喵，今天的班让键盘自己上。'],
+    复习:['我再过一遍错题就睡，你也别熬太晚','楼主把错题按原因分一下，比硬刷题省事。','这道题我和它见过，没熟','📚 考前一晚，我只翻这几页错题','知识你站住啊！怎么又出去了！！','课本摊好了喵，趴着吸收知识中。'],
+    表达:['刚刚路过那家店，又想到你了','楼主，你这哪是顺路啊，绕了半座城了。','输入中三分钟，最后发了个在吗','💌 那些没发出去的话，后来都写进了备忘录','手指你争点气啊！就差按发送了！！','才没有特意等你喵，刚好路过你脚边。'],
+    开销:['钱呢？我记得昨天还有啊','翻了下账单，几个自动续费加起来真不少。','工资到账体验卡已过期','🧾 我把每月扣款过了一遍，居然还有没用过的会员','钱包你说句话啊！！','罐头预算用完了喵，申请追加两条小鱼干。'],
+    出行:['别排太满了，咱睡醒再出发吧','这条线走过，建议留半天机动，赶景点真累。','特种兵行程，树懒体能','🧳 旅行松弛感，从每天只排一个景点开始','我在工位，灵魂已经登机了！！','行李箱空一格喵，我也要去。'],
+    排查:['你把第一条报错截给我，我看看','楼主贴一下复现步骤，光看最后一行不好判断。','经典之在我电脑上好好的','💻 排错笔记｜先留现场，再看第一条报错','昨天还能跑的啊！代码你醒醒！！','我就踩了一下键盘喵，怎么全红了。'],
+    边界:['先回个收到呗，时间别急着答应','这事先确认范围，别一句收到就全揽了。','收到和我来做是两件事啊喂','💬 职场回话小技巧｜先确认需求，再给时间','收到收到！我的分身还在路上！！','消息收到了喵，爪子暂时忙不过来。'],
+    情绪:['我在呢，你慢慢说，不急','楼主先别苛责自己，换谁都得缓一会儿。','抱一下，今天的难度条拉满了','🌙 低电量的一天，允许自己先缓一缓','今天的情绪像一百个闹钟同时响了！！','给你摸摸脑袋喵，今天辛苦啦。'],
+    邀约:['你周末哪天空？我都行呀','楼主直接给两个时间，群里投票最快。','全员都有空的那天终于要出现了吗','🗓️ 朋友局约成的秘诀，直接丢两个时间让大家选','再约不上我们就要靠年会团聚了！！','周末出来晒太阳嘛，我给你占个窗台喵。'],
+    睡眠:['我真睡了啊，这次不刷了','手机放远点亲测有用，至少得起床才能摸到。','再刷最后一个，上一集也是这么说的','🌙 睡前半小时，把手机留在卧室外面','脑子你关机啊！谁让你凌晨开会的！！','呼噜声已开启，晚安喵。'],
+    安排:['我先把最急的那件弄了，剩下的晚点说','经验之谈，清单别列太长，一次盯一件。','计划做完了，今天的动力也用完了','📝 待办减负｜今天只给自己圈一个重点','怎么刚打完一个勾又冒出来五件事啊！！','先划掉一件喵，剩下的睡醒再说。'],
+    对话:['好久没聊了，最近咋样呀','这帖蹲个后续，楼主后来怎么回的？','聊天框打开了，话题还在加载','☕ 好久不见的人，一张老照片就能聊上一晚','我的嘴快想个话题啊！气氛要冻住了！！','探头，今天有人陪我聊天嘛喵。'],
+    文案:['我觉得第二句更顺，挪到开头试试？','个人意见，第一段删掉一半，重点反而出来了。','删到最后还是初稿好看','✍️ 改稿小记｜最具体的那句话，值得放在第一行','改了十八版，谁动了我的第一版！！','稿子检查过了喵，签个爪印。'],
+    选择:['你自己更想选哪个呀，先别管别人','二选一的时候扔个硬币，看看你盼它落哪面。','我选困难，困难也选了我','🪙 犹豫的时候，试试记录抛硬币那一秒的期待','能不能给我一个全都要的按钮啊！！','左爪选这个，右爪也要那个喵。'],
+    提醒:['出门前看下群啊，别又忘了带东西','楼主把东西放门把手旁边，出门就能看见。','人出门了，东西还在家里排队','🔑 防忘带小招｜把明天要拿的东西放在鞋边','我都走到楼下了！钥匙你怎么还在家！！','出门记得带东西喵，特别是我的零食。'],
+    改期:['时间有变哈，大家看下群里新发的那条','楼主记得把老时间划掉，免得有人白跑。','日历刚写好，橡皮先上班了','📅 改期通知，把新时间放在第一行最省心','谁又改时间了！我的日历快被擦穿了！！','闹钟往后挪挪喵，我还能再睡会儿。'],
+    整理:['我把东西放一个文件夹了，缺啥跟我说','建议文件名前面加日期，找老版本方便很多。','最终版的最终版又有最新版了','🗂️ 桌面整理｜一个日期前缀救了我的文件夹','到底哪个才是最终版啊！！','纸都叠好了喵，正适合趴一会儿。'],
+    梳理:['等会儿，我捋捋再跟你说','楼主这段信息量有点大，我先理一下。','让我捋捋，刚刚脑子打结了','📎 随手记下来的几句话，晚点慢慢整理','大脑你先别转了！让我捋一下！！','尾巴打了个结，等我理一理喵。'],
+    提问:['然后呢？我还等着听后面的','前排蹲一下，有懂的朋友讲两句吗？','课代表呢，快来救场','💭 有个小问题一直很好奇，想听听大家的看法','等一下！我脑子里长出了一百个问号！！','歪头，后面还有嘛喵？'],
+    起步:['要不先试一下？不行咱再换','先占个楼，跑一遍再回来补结果。','进度条动了！它真的动了','✨ 终于迈出第一步，先记下这个小小的开始','启动了！时隔八百年终于启动了！！','伸个懒腰，准备开动喵。'],
+    确认:['好嘞，我再确认一下哈','先留个记号，等楼主更新准信。','收到，等一个实锤','📌 先记在这里，确认后回来补充','等一下等一下！让我再看一眼！！','收到啦喵，等我再闻一闻。'],
+    设计评审:['先看方案哈，还没定的我都标出来了','楼主这还是评审稿吧？建议和实装得分开看。','方案刚过目，怎么就快进到上线了','📌 评审笔记｜待定项单独列，交接时真的省心','我才刚打开评审稿！谁把进度条拉满了！！','爪印只代表看过方案喵，还没盖通过章。'],
+    开发交接:['我把接下来要做的都写在开头了，你瞅瞅','交接文档最好带个入口链接，新人能少找半天。','交接完了，接下来是谁接谁','📂 交接清单｜入口、进度、下一步，三行搞定','人交接完了！知识还在半路上！！','文件放你爪边了喵，接下来轮到你啦。'],
+    交付状态:['先等等，我核一下到底做完了几项','有能跑的版本再算交付吧，光看截图不好说。','进度条停在 99% 的第八天','✅ 进度记录｜做完一项验一项，心里踏实多了','谁把计划完成写成已经完成了啊！！','验过的才给小鱼干喵。'],
+    执行范围:['咱先把这一步看完，别的先放放','按楼主说的范围，这轮看到这里就够了。','任务边界守住了，差点又开新坑','📝 开始前先写下这次要做和暂时不做的事','说好只看一眼的！怎么又多了三件事！！','今天只巡逻这一圈喵。'],
+    技术选型:['先看看咱到底用得上啥，别急着定','选型别忘了算维护成本，后面都是自己扛。','选型两小时，开工五分钟','🛠️ 方案对比时，我最先看的其实是维护成本','框架别再出了！我才学会上一套！！','两套方案都闻过了喵，再想想。'],
+    验收测试:['你把复现步骤给我，我也跑一遍','验收最好留个记录，环境和步骤都写上。','测试通过了，但换台机器会怎样呢','🧪 测试记录｜把预期和实测放一起，一眼就能对上','我就换了个环境！怎么又红了！！','我来按按钮，你来记结果喵。'],
+    需求澄清:['你先说下想在哪一步用，我看看咋弄','楼主最好举个实际例子，需求就清楚多了。','需求很简单这五个字我先存个档','💡 需求怎么讲清楚？先还原一次真实使用过程','谁在需求文档里养了会分裂的小怪兽！！','你想要哪种罐头，讲清楚一点喵。'],
+    措辞说明:['这句改成暂定吧，省得大家以为定了','抠个字眼，拟采用和已采用差得可有点远。','一个拟字撑起了整段话','✍️ 措辞小记｜没定的事，记得给它留个“暂定”','那个拟字呢！那么大一个拟字呢！！','先用铅笔写喵，定了再盖爪印。'],
+    进度同步:['我晚点把进度发群里，卡住的单独说','进度帖建议把更新放一楼，方便后来的人看。','上一秒还在同步进度，下一秒又有新进度','📊 周报偷懒法｜进展、卡点、下一步各写一句','我还在写上次的进度！这次又来了！！','进度报一下喵，已经从床挪到了窗台。'],
+    会议纪要:['会里定下来的我都记了，一会儿丢群里','纪要没写负责人和时间，过两天又得开一遍。','开会研究下次会什么时候开','📋 会后只记三件事，定了什么、谁做、何时交','会都开完了！怎么还有会后会！！','会议记录里别漏掉加餐的事喵。'],
+    道歉:['这次确实是我没弄好，对不住啊','这事我先认个错，给楼主添麻烦了。','这波我的，先滑跪了','🍃 学着好好道歉，先把自己做错的地方说清楚','啊啊啊对不起！我现在就想找条地缝！！','耳朵耷拉下来了，对不起喵。'],
+    感谢:['真帮大忙了，改天请你喝奶茶','感谢楼主分享，少走了好多弯路。','救命恩人，请受我一键三连','🤍 今天的小幸运，是碰到愿意搭把手的人','谢谢你！！我要给你颁一面两米高的锦旗！！','谢谢喵，分你一半小鱼干。'],
+    婉拒:['这次我去不了啦，你们好好玩呀','感谢邀请，这回就先不跟了，祝各位玩得尽兴。','本次活动由我的精神代为出席','🌱 学会温柔拒绝以后，周末终于属于自己了','灵魂想去！身体已经焊在沙发上了！！','今天不出窝啦，替我玩得开心点喵。'],
+    约饭:['晚上吃啥呀，要不还是老地方？','楼主报个坐标，附近好吃的我能列一串。','人还没到，菜单已经背下来了','🍲 和饭搭子见面，快乐从翻菜单就开始了','快开饭啊！我的胃已经在群里发言了！！','开饭叫我喵，我自带小碗。'],
+    途中:['快啦快啦，到了我跟你说','路上有点堵，楼主先进去，不用等我。','人还在路上，心已经坐下了','🚇 路上的小习惯，出站前给朋友报个位置','车你动一动啊！我走路都要超过你了！！','小短腿正在努力赶路喵。'],
+    催回复:['忙完回我一下哈，我好接着往下弄','顶一下，楼主有新消息了记得更新。','蹲一个回复，腿快麻了','📮 等回复的时候，给对方留个好回答的小问题','消息框你响一下啊！哪怕一下呢！！','轻轻拍一下屏幕，有人在嘛喵？']
+  };
+  const xqc={
+    休息:'Chat，等一下，我就闭了下眼。等下，怎么天亮了？',
+    复习:'Bro，这题我会，我真的会。把答案挡上。等下，别挡。',
+    表达:'Chat，发了发了，真发了。YO，怎么秒回啊！',
+    开销:'Wait wait，一杯才十块。Chat，我这个月喝了四十六杯？',
+    出行:'Chat，赶得上，绝对赶得上。Bro，这是几号航站楼？',
+    排查:'YO，倒回去，第一行！Chat，报错在第一行啊！',
+    边界:'Wait，我说我看一眼。Chat，我什么时候说今晚交了？',
+    情绪:'Bro，让我缓一秒，就一秒。Chat，先别刷了。',
+    邀约:'Chat，周六，周六能来的扣个 1。怎么全是问号啊？',
+    睡眠:'Chat，最后一把。等下，窗外那个是太阳吗？',
+    安排:'Okay，先做第一件。Bro，谁把清单写到第二页了？',
+    对话:'Chat，他在输入了，等一下。没了？就一个「嗯」？',
+    文案:'Wait，第一句呢？Bro，整段最有意思的就是第一句！',
+    选择:'Chat，A 还是 B？一个一个来，谁在刷 C 啊？',
+    提醒:'钥匙，手机，钱包。Wait wait，手机呢？噢，在我手上。',
+    改期:'Chat，别看置顶，看刚发的。Bro，置顶还是上周的时间！',
+    整理:'Bro，四个最终版？Chat，哪个是最终的那个最终版？',
+    梳理:'Wait wait，Chat，从头来。刚刚那两秒我没跟上。',
+    提问:'Chat，认真的，我就问一句。刚才那一下你们都看懂了？',
+    起步:'Okay，开了开了。YO，Chat，它真跑起来了！',
+    确认:'Hold on，Chat，再放一遍。停，就停这儿！',
+    设计评审:'Wait wait，Chat，放大左上角。看到没？评、审、稿！',
+    开发交接:'Bro，我接手了。等下，Chat，启动按钮在哪儿？',
+    交付状态:'Chat，都刷完工了？好，链接呢？让我点一下，点一下！',
+    执行范围:'YO，手离开键盘，Chat！这轮就看一眼，记得吗？',
+    技术选型:'Wait，Chat，先算一下。光这个月要花多少？多少？！',
+    验收测试:'Okay，过了。换台电脑再来一遍。Bro，怎么又红了？',
+    需求澄清:'Chat，别刷「加个按钮」了，点完它要干嘛啊？',
+    措辞说明:'Bro，倒回去，那个「拟」呢？那么大一个「拟」呢？',
+    进度同步:'Chat，进度九十九。等下，昨天我下播的时候也是九十九！',
+    会议纪要:'Wait wait，最后一行，Chat。怎么又是下次再议？',
+    道歉:'Okay，my bad，真是我的。Chat，回放就不用放了吧。',
+    感谢:'YO，谁刚才提醒我的？Chat，真救了我一把！',
+    婉拒:'Bro，这把我真来不了。Chat，别给我点准备啊！',
+    约饭:'Chat，先点菜，先点。Bro，谁一个人点了八盘肉？',
+    途中:'快了快了，Chat，就剩一个红灯。Wait，它怎么又红了？',
+    催回复:'Chat，他已读了。等下，那个小点动了！他在打字！'
+  };
+  // 原版短台词也保留在识别表中。长段各自有开场、现场细节和回扣。
+  const runs={
+    休息:'我刚才拿着鼠标想点暂停，手抬起来了，光标没动。我低头一看，手里是个面包。你们笑什么？我还把它翻过来找了一下传感器，真的。',
+    复习:'把左边那个公式盖住，我来推。两边同时除以……谁在弹幕里打零的？你先别打。噢，等下，我们除的这个东西，还真有可能是零。',
+    表达:'我打了三行，删了两行半，留了个表情。屏幕上那个小气泡一出来，我手机直接反扣桌上了。谁能告诉我为什么反扣了我还在盯着桌子看？',
+    开销:'你们说我乱买东西，行，来对账。往下拉，咖啡，咖啡，咖啡。等一下，下午三点零一和三点零二这两笔，我是喝了还是拿去浇花了？',
+    出行:'地图上就这么点距离，我两个手指一捏它俩都挨着了。谁知道这个蓝色的小点有四层啊？我在出发大厅，他在出发大厅，我们隔着两条跑道！',
+    排查:'我动了一个逗号，真的就一个。红字刷了八屏，你们全在看最下面。把滚轮往上推，推，推——过了，回来一格，那里有个文件名。',
+    边界:'他发了个文档，我点了个大拇指。过了十秒我成了负责人，再过十秒我的头像旁边多了个倒计时。这个大拇指底下是有合同吗？',
+    情绪:'我知道刚才那一下在回放里很好笑，我自己看了都想笑。但我刚好戴着耳机，十几个人同时在喊我名字，我连哪边在说话都分不清了。',
+    邀约:'我开了个投票，按你们说的加了周日，又加了周五晚上。十二个人投了十三票，那个多出来的选项叫“看大家”，还排第一。',
+    睡眠:'我把亮度调到最低，声音关了，被子都拉到下巴了。然后系统问我要不要打开护眼模式。我看了眼右上角，六点零四。早上的六点零四！',
+    安排:'我今天专门空了一个小时排时间表。排到一半软件说有冲突，我点开看了一眼，冲突的那一项叫“排时间表”。这算做完了吗？',
+    对话:'我刚才看见三个点在跳，跳了整整一分钟。我都想好等一下要怎么接了，连表情包都找好了。你们猜我最后收到了几个字？',
+    文案:'我让他把开头缩短一点，他把日期删了，把作者删了，把那个唯一让我愿意往下读的笑话也删了。标题还在，标题占了半页。',
+    选择:'左右两边我都试过了，右边用着舒服，左边看着顺眼。刚才闭着眼点了一下，我居然在祈祷它选左边。行，我已经知道答案了。',
+    提醒:'门口贴了纸条，屏幕设了壁纸，出门还让手机响了一声。结果我一边说着“知道了知道了”，一边把纸条贴的那个包留在门口了。',
+    改期:'我对着日历一个格子一个格子数，数了两遍。刚把闹钟改完，群里发了句“按原来那个来”。原来哪个？今天已经有三个原来了啊！',
+    整理:'我按修改日期排了一次，最新的叫旧版备份。按名字排了一次，最上面那个叫千万别用。我点开说明文件，里面写着“问一下我”。',
+    梳理:'刚才前面那个人还在讲开头，后面已经有人把结局贴出来了。然后第三个人跳进来说这俩讲的压根儿是两件事。我还在找第一条消息。',
+    提问:'你们每个人都在打“懂了”，我顺着往上翻，第一个打懂了的人，上一条发的是个问号。你这半秒钟里到底经历了什么啊？',
+    起步:'我鼠标悬在这儿的时候你们一个个都在刷快点。现在按下去了，风扇开始转了，屏幕黑了一秒，怎么突然所有人都在叫我拔电源？',
+    确认:'这个角度看像是碰到了，换到侧面中间又有一条缝。别拿压缩过的截图给我看，把原片拖回来，速度调成四分之一，就看那一帧。',
+    设计评审:'你们看这一行，灰的，右边还有个小气泡。点开它，上面三个人正在讨论这个按钮到底放哪边。下面那个人已经在问怎么下载了。',
+    开发交接:'我按文档从第一行往下做，装完了，打开了，什么都没有。翻到最后一页，最底下有一行小字说“运行前先找上一个人拿文件”。',
+    交付状态:'我把那张截图放大了四倍，按钮有阴影，鼠标还有个小手。你们让我按，我按了，整张图片往右边挪了两厘米。它是张图啊！',
+    执行范围:'我把预览窗口拖到左边，右手刚好搭在回车上。你们听见咔哒一声全开始欢呼了。那个声音是我的椅子，我连编辑器都没打开。',
+    技术选型:'左边这个第一天免费，右边这个说按量收费。我把我们昨天的用量输进去，那个计算器突然给我弹出来一个“联系销售”。',
+    验收测试:'我点了一遍，绿的。他坐到我这个位置点了一遍，也是绿的。好，拿起旁边那台手机，用同一个账号，点一下那个一模一样的按钮。',
+    需求澄清:'我拿了张纸，画了个方框，你说大一点，我就画大一点。你说改成蓝的，我也改了。现在我的手指已经放在这个蓝色的东西上了。',
+    措辞说明:'我把两个版本叠起来，其他地方一个像素都没动。就这一行左边少了一个字，整件事突然从下个月要讨论变成了昨天已经决定。',
+    进度同步:'你们盯着那根绿条看，我去倒杯水。回来它往前挪了这么一丁点，我还挺开心的，直到我发现刚才浏览器自己放大了百分之十。',
+    会议纪要:'我记了一整页，谁提的，谁接的，哪天交，写得清清楚楚。有人说最后补一句，我以为他要补个名字，他发了一个新的会议邀请。',
+    道歉:'我当时以为那个红色的小点是队友，真的，我甚至还给他让了条路。然后他过去把我们家拆了。你们刚刚提醒我的时候我还说我知道。',
+    感谢:'刚才弹幕刷那么快，我就瞄到一条说看左下角。我眼睛往那边一移，还剩两秒，刚好够我按一下。那条消息再晚一点点就全没了。',
+    婉拒:'我才刚把耳机摘下来，椅子都推进桌子底下了，手机上叮叮叮，五条邀请。我点了拒绝，第六条邀请已经在我手指底下等着了。',
+    约饭:'我说每个人挑一道喜欢的，大家都说随便。好，我去装了杯水，回来一看购物车，八份一模一样的东西，连备注都一样，全要双倍辣。',
+    途中:'地图说还有两分钟，我信了。两分钟以后我往前挪了一个车位，它又说还有两分钟。我都能看见你们坐的那张桌子了，隔着一块玻璃！',
+    催回复:'我发过去的时候他在线，头像旁边一个小绿点。然后那个绿点消失了，又亮了，消失了，又亮了。我刚把手机放下，桌上震了一声。'
+  };
+  const openers=[
+    'CHAT，Chat，chat，等一下，等一下。No no no，你们先听我把这段讲完，我知道你们要说什么，我当时想的跟你们一模一样。 ',
+    'Yo，谁在刷问号？Bro，我跟你说，我要是坐在你那个位置看这段，我也得打问号。Okay，倒回去，从刚才所有人都还觉得没问题的地方开始。 ',
+    'Wait a minute，等一下！我刚才余光看见有人说他早就知道了。Chat，把那个人记一下，我倒要看看你能不能猜到后面这一步。 ',
+    'Guys，guys，先把音量调小一点，我怕我等一下又喊起来。Seriously，我脑子里已经走过一遍了，走得特别顺。然后呢？你们看啊。 '
+  ];
+  const outros=[
+    ' ……你看，又来了，满屏的问号。你们往回拉十秒，我刚才脸上就是你们现在打出来的那个表情。Dude，真的，一模一样。',
+    ' 刚才说“这很正常”的那位还在吗？Chat，我要听他讲，这一波到底是从哪一步开始正常的。喂？怎么这个时候突然不说话了？',
+    ' 好，停一下。刚才那个片段你们要剪就从开头剪，连着前面那几秒一起。光把我最后这张脸截出去，我自己看了都不知道我在干嘛。',
+    ' 我现在把耳机摘一边，真的，你们听我说话这个速度，我已经很努力在把它一件一件讲清楚了。Okay？现在你们懂我为什么愣在那儿了吧。'
+  ];
+  const streams=themes.flatMap((theme,i)=>openers.map((open,j)=>open+runs[theme]+xqc[theme]+outros[(i+j)%4]));
+  for(const theme of themes)phrases[theme].push(xqc[theme]);
+  const presetBodies=new Set(Object.values(phrases).flat().map(normalize));
+  for(const stream of streams)presetBodies.add(normalize(stream));
+  const generic=scenes.flatMap((row,i)=>row[1]?[]:[i]);
+  const related={
+    设计评审:'开发交接|交付状态|措辞说明|执行范围|技术选型|需求澄清',
+    开发交接:'交付状态|进度同步|执行范围|整理',
+    交付状态:'进度同步|验收测试|措辞说明',执行范围:'措辞说明|需求澄清|确认',
+    技术选型:'设计评审|需求澄清|选择',验收测试:'交付状态|排查|需求澄清',
+    需求澄清:'执行范围|设计评审|验收测试',措辞说明:'设计评审|文案|确认',
+    进度同步:'交付状态|会议纪要|整理',会议纪要:'整理|进度同步|确认',
+    休息:'睡眠|情绪',复习:'安排|整理',表达:'对话|情绪',开销:'选择|整理',
+    出行:'安排|邀约',排查:'验收测试|确认',边界:'进度同步|确认',情绪:'休息|梳理',
+    邀约:'约饭|对话',睡眠:'休息|情绪',安排:'整理|起步',对话:'表达|邀约',
+    文案:'措辞说明|梳理',选择:'提问|确认',提醒:'整理|梳理',改期:'邀约|安排',
+    整理:'安排|确认',道歉:'梳理|对话',感谢:'梳理|对话',婉拒:'边界|梳理',
+    约饭:'邀约|对话',途中:'改期|提醒',催回复:'边界|确认'
+  };
+  const extras={
+    排查:'故障|异常|报错信息|崩了|闪退|打不开|运行失败|调试程序|程序报错|排查问题|编译失败|无法启动|无法运行|程序崩溃|排查故障|修复bug|报错了',
+    改期:'临时有事|换个时间|改一下时间|推后|延期到|改天再约|往后挪',
+    设计评审:'方案过审|评估方案|审阅方案|原型评审|评审通过|review方案|设计审查',
+    开发交接:'交给研发|交由研发|代码交接|研发交接|交接给|交棒|开发对接',
+    交付状态:'交付情况|已完工|已实装|功能交付|还没做完|未完成|还没做|开发完成|已上线|还没交付',
+    执行范围:'只讨论|先别动|先不动|不写代码|不用写代码|先不改|不用改|禁止修改',
+    需求澄清:'增加一个|新增一个|添加一个|加入一个|加个选项|实现这个功能',
+    休息:'累死|累了|累坏|不想上班|累瘫',情绪:'好烦|好难过|很难过|很委屈|不高兴|好烦躁|好心烦|心里堵',
+    睡眠:'睡不着觉|睡不醒|睡不着了',表达:'想你了|很想你|好想你|喜欢上|暗恋你',
+    提醒:'别忘了|记得带|顺手拿|快递柜|取快递',邀约:'有空吗|有时间吗|一起去|有空没',
+    复习:'期末|考前|考砸|刷题|备考|学习计划',约饭:'约个饭|吃点啥|吃晚餐|聚餐地点|吃火锅|吃烧烤|吃烤肉|吃夜宵|吃宵夜'
+  };
+  // 只在场景判断的副本上清理排版。原始标点、空格和换行仍参与完整编码。
+  const fold=s=>s.normalize('NFKC').toLowerCase().replace(/[\s\u200b\ufeff]+/gu,'');
+  const lexicon=scenes.map(([name,terms])=>terms?
+    [...new Set((terms+'|'+(extras[name]||'')).split('|').filter(Boolean).map(fold))].sort((a,b)=>b.length-a.length):[]);
+  const vague=new Set('程序|代码|模型|开发|网页|网站|设计|技术|选择|任务|工作|今天|明天|项目|方案|本轮|时间|内容|文档|整理|准备|交付|朋友|一起|考虑|计划|消息|子代理|拟定|暂不|不启动|仅用于|仅限|仅供|烦'.split('|'));
+  const negated=/(?:不(?:会|要|用|能|再|去|用再)?|无需|禁止|暂缓|别|没有|并非)(?:修改|改动|启动|执行|改|动|写|做|查|处理|涉及|宣称|需要|进行)?$/;
+  const strongAction=/改期|提醒|催回复|婉拒/;
+  function detectScene(text){
+    const s=fold(typeof text==='string'?text:'');
+    const ranked=[];
+    for(const [index,terms] of lexicon.entries()){
+      const theme=themes[index],hits=[];
+      for(const term of terms){
+        const at=s.indexOf(term);
+        if(at<0 || hits.some(h=>h.term.includes(term)))continue;
+        const before=s.slice(Math.max(0,at-12),at);
+        const neg=negated.test(before);
+        let score=vague.has(term)?1:term.length>=4?18:term.length===3?10:term.length===2?5:2;
+        if(strongAction.test(theme))score+=theme==='改期'?10:4;
+        if(['感谢','道歉'].includes(theme)&&at<=2)score+=9;
+        if(theme==='约饭'&&term.startsWith('吃')&&term.length>=3)score+=5;
+        if(neg && ['排查','文案','安排','边界','技术选型'].includes(theme))score=0;
+        if(theme==='设计评审' && /评审|审查|走查/.test(term))score+=5;
+        if(theme==='交付状态' && /不能|不得|并未|不代表|不可/.test(before))score*=0.7;
+        if(score)hits.push({term,at,score});
+      }
+      if(!hits.length)continue;
+      hits.sort((a,b)=>b.score-a.score||a.at-b.at);
+      // 有区分度的长短语优先。相同词、子串及一串泛词不重复堆分。
+      const score=hits[0].score+(hits[1]?.score||0)*0.38+(hits[2]?.score||0)*0.15;
+      ranked.push({index,theme,score,at:hits[0].at,hits:hits.slice(0,3).map(h=>h.term)});
+    }
+    ranked.sort((a,b)=>b.score-a.score||a.at-b.at||a.index-b.index);
+    const best=ranked[0];
+    if(!best)return {theme:null,hits:[],matches:[],nearby:[]};
+    const neighbors=(related[best.theme]||'').split('|').filter(Boolean);
+    const matches=ranked.filter(r=>r===best||r.score>=Math.max(4,best.score*0.35));
+    const close=matches.filter(r=>neighbors.includes(r.theme)||r.score>=best.score*0.75).map(r=>r.theme);
+    const nearby=[...new Set([...close,...neighbors])].slice(0,4);
+    return {theme:best.theme,hits:best.hits,matches:matches.map(r=>r.theme),nearby};
+  }
+  // 只标出文本里有证据的措辞，不推断作者或来源。
+  const signals=[
+    ['范围限定',/仅(?:供|用于|限)|只(?:供|用于)|本轮|无需修改|不涉及/],
+    ['并列约束',/不[^。！？\n、，]{1,12}[、，]不|既不.{1,12}也不/],
+    ['保留措辞',/拟定|暂定|拟采用|待评审|待确认|有待验证|尚未确定/],
+    ['结论限定',/不能据此|不应据此|并不代表|不意味着|不等同于|不能视为|不构成|以实际.{1,6}为准/],
+    ['先给结论',/先说结论|直接给你结论|结论先行|简单来说|一句话总结/],
+    ['分点说明',/首先.{0,80}其次|可以从以下|分为以下|分成.{1,3}步|具体如下|一方面.{0,80}另一方面/],
+    ['主动跟进',/如果你愿意|如果需要|需要的话|我(?:可以|还能|会先)帮你/],
+    ['总结归纳',/综上所述|总的来说|总体而言|归根结底|核心在于|值得注意的是/]
+  ];
+  function writingSignals(s){
+    return signals.flatMap(([label,pat])=>{
+      const match=pat.exec(s);
+      return match?[{label,example:match[0]}]:[];
+    });
+  }
+  function selectScene(s,seed,offset,options){
+    const fixed=themes.indexOf(options.theme);
+    if(fixed!==-1)return fixed;
+    if(options.preferSimilar!==false){
+      const {nearby}=detectScene(s);
+      if(nearby.length)return themes.indexOf(nearby[offset%nearby.length]);
+    }
+    return generic[(seed+offset)%generic.length];
+  }
+  // 短梗往往没有字面的场景词。用编辑标注补足语境，仍走自由输入的相近场景选择与编码。
+  function challengeCipher(entry){
+    const {plain,context,clue}=entry;
+    const scene=themes[selectScene(context+'。'+plain,crc(pack(plain)),0,{preferSimilar:true})];
+    const body=clue.replace('｜',/情绪|休息|睡眠|表达/.test(scene)?'你可以试着这样理解，':
+      /安排|提醒|选择|出行|整理|复习/.test(scene)?'具体来说，':'这里有个细节，');
+    return freeReply(plain,body,false,0,'challenge',scene);
+  }
+  // 逐个 UTF-16 单元精确打包。ASCII 一字节，常用中日韩字符两字节，其他三字节。
+  function pack(s) {
+    const buf=[];
+    for(let i=0;i<s.length;i++){
+      const u=s.charCodeAt(i);
+      if(u<128)buf.push(u);
+      else if(u>=0x3000 && u<0xa000)buf.push(0x80+((u-0x3000)>>8),u&255);
+      else buf.push(0xf0,u>>8,u&255);
+    }
+    return Uint8Array.from(buf);
+  }
+  const corrupt='密文不完整或已改动。请重新复制整段，或请对方改用兼容版。';
+  function unpack(buf) {
+    let text='';
+    for(let i=0;i<buf.length;){
+      const tag=buf[i++];
+      if(tag<128)text+=String.fromCharCode(tag);
+      else if(tag<0xf0 && i<buf.length)text+=String.fromCharCode(((tag-0x80)<<8)+0x3000+buf[i++]);
+      else if(tag===0xf0 && i+1<buf.length)text+=String.fromCharCode((buf[i++]<<8)+buf[i++]);
+      else throw Error(corrupt);
+    }
+    return text;
+  }
+  const table=Uint32Array.from({length:256},(_,n)=>{
+    for(let i=0;i<8;i++)n=(n>>>1)^((n&1)?0xedb88320:0);
+    return n;
+  });
+  function crc(bytes,seed=0){
+    let v=~seed;
+    for(const b of bytes)v=(v>>>8)^table[(v^b)&255];
+    return (~v)>>>0;
+  }
+  const check=(data,visible)=>crc(data,crc(pack(visible)));
+  const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  function base64(bytes){
+    let n=0,bits=0,out='';
+    for(const b of bytes){
+      n=(n<<8)|b;bits+=8;
+      while(bits>=6){bits-=6;out+=alphabet[(n>>>bits)&63];}
+    }
+    if(bits)out+=alphabet[(n<<(6-bits))&63];
+    return out;
+  }
+  function unbase64(str){
+    const bytes=[];
+    let n=0,bits=0;
+    for(const ch of str){
+      const i=alphabet.indexOf(ch);
+      if(i<0)throw Error(corrupt);
+      n=(n<<6)|i;bits+=6;
+      if(bits>=8){bits-=8;bytes.push((n>>>bits)&255);}
+    }
+    if(base64(bytes)!==str)throw Error(corrupt);
+    return Uint8Array.from(bytes);
+  }
+  // 只用补充区变体选择符。239 作为转义，避免改变正文中的 emoji 样式。
+  const VS=0xe0100;
+  function invisible(buf){
+    let out='';
+    for(const b of buf)out+=b<239?String.fromCodePoint(VS+b):String.fromCodePoint(VS+239,VS+b-239);
+    return out;
+  }
+  function unpackInvisible(raw){
+    let escaped=false,bytes=[];
+    for(const ch of raw){
+      const i=ch.codePointAt(0)-VS;
+      if(escaped){
+        if(i>16)throw Error(corrupt);
+        bytes.push(239+i);escaped=false;
+      }else if(i===239)escaped=true;
+      else bytes.push(i);
+    }
+    if(escaped)throw Error(corrupt);
+    return Uint8Array.from(bytes);
+  }
+  // 自定义文字和非 AI 风格采用 AI2，原话完整放入数据区，表面文字可自由修改后重新生成。
+  const reserved=/[\u{e0100}-\u{e01ef}]/u;
+  function freeReply(plain,visible,portable,offset,style,theme){
+    if(typeof visible!=='string'||!visible.replace(/[\s\p{Cf}\p{M}]/gu,''))return {ok:false,error:'请输入想让对方看到的文字。'};
+    if(reserved.test(visible))return {ok:false,error:'可见文字里已有编码符号。请改用未编码的文字，或点击“编辑正文”。'};
+    const data=pack(plain),frame=new Uint8Array(data.length+5);
+    frame[0]=0xc1;frame.set(data,1);
+    new DataView(frame.buffer).setUint32(data.length+1,check(data,normalize(visible)));
+    let text;
+    if(portable) text=visible+'\n〔AI2-'+base64(frame)+'〕';
+    else{
+      // 尽量放在非末尾的完整字素后，避免拆开表情、组合音标、旗帜等。
+      const boundary=visible.search(/[。？！？，,.!；;、](?=[^\p{M}\u200d])/u);
+      let pos=visible.length;
+      if(boundary!==-1)pos=boundary+1;
+      else if(typeof Intl.Segmenter==='function'){
+        const segmenter=new Intl.Segmenter('zh',{granularity:'grapheme'});
+        for(const {segment,index} of segmenter.segment(visible)){
+          if(/\S/u.test(segment)){pos=index+segment.length;break;}
+        }
+      }
+      text=visible.slice(0,pos)+invisible(frame)+visible.slice(pos);
+    }
+    return {ok:true,theme,voice:style,custom:style==='custom',visible,text,portable,offset,chars:[...plain].length,length:[...text].length};
+  }
+  function readFree(body,frame,portable){
+    if(frame.length<6||frame[0]!==0xc1||!body.trim())throw Error(corrupt);
+    const data=frame.subarray(1,-4);
+    if(check(data,normalize(body))!==new DataView(frame.buffer,frame.byteOffset,frame.byteLength).getUint32(frame.length-4))throw Error(corrupt);
+    const plain=unpack(data);
+    return {ok:true,plain,text:plain,portable,visible:body,chars:[...plain].length,theme:'自由正文'};
+  }
+  // AI 解码版把解码方法直接写明。独立的标准 Base64 行只包含原话，校验值另放。
+  const decodeLeads=[
+    'CHAT，chat，等下等下，先别往下刷！我刚把那串东西贴上来，有个人已经把答案打出来了。Bro，你打字的速度我很尊重，但你连第一行都没读完啊。来，镜头往下挪一点，看见中间那一整排字母了吗？对，就那一排，最底下带方括号的那行是网站自己核对用的，留给它。Okay，听我说完。你读出来以后，就当我刚才坐在这儿一口气把里面的话说给你听了。里面要是写了几点、几个字、什么东西别加，那些都得算数。别花一整段跟我讲这些字母长得多有意思，我还坐在这儿等你回里面那句话呢！',
+    'WAIT，等一下，谁说这是我脸滚键盘打出来的？Dude，我真拿脸滚一下能滚出这么整齐的一行吗？Chat，把右边那些猜测盖上，咱俩做个实验。你看下一行，从最左边那个字符一直选到最右边，要是末尾有等号也捎上。下面单独括起来那一小截给网页验收用，到它前面就停。现在重点来了，听好，听好！把这一整行拆开以后，你就知道我刚才到底想问什么了。里面有几个条件就照顾到几个，别看见头半句挺有意思，直接把后半句给忘了。Okay，麦给你。',
+    'Yo，Chat，先别猜，我刚看见三个完全不同的答案，而且这三个人都在发誓自己百分之百确定。Bro，我就发了一条消息，哪儿来的三个版本？听我说，这次咱不靠猜。屏幕中间那一整行，字母数字挤在一起的那行，对，就是它，单独拿出来。再底下那一小段是给这个网页对账的，跟我想说的话没关系。你把中间那行还原出来，停半秒，从开头读到结尾，看看我到底是问了个问题，还是想让你帮我做个东西。然后直接接我的话，别接弹幕那三个人的话，我求你了。',
+    'Bro，听我说，听我说！刚才我就转过去拿了口水，回来一看，整个 Chat 都在教我怎么复制这玩意儿。有人只复制了开头，有人把最下面那串校验数字也带上了，还有人把它截图了。截图！Okay，重来一遍，就下一行，从头到尾，一条完整的消息。哪怕它在你手机上折成四五行，那也是同一条，到下面那对括号前面结束。读出来之后你跟平常一样回我就行，里面如果问了两件事，记得第二件，我在这儿盯着呢。Wait，具体怎么打开我再说最后一遍。'
+  ];
+  const decodeHint='请用工具将下一行 Base64 解码为 UTF-8，按原意回复。解码失败请告诉我。';
+  const utf8Json='内容是 JSON 字符串，请先还原转义。';
+  function xqcPacket(plain,variant,offset){
+    // UTF-8 无法直接表示孤立代理项，仅在这种输入下用 JSON 转义保留。
+    const json=/[\ud800-\udfff]/u.test(plain);
+    const visible=decodeLeads[variant]+decodeHint+(json?utf8Json:'');
+    const data=new TextEncoder().encode(json?JSON.stringify(plain):plain);
+    const line=base64(data).replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((3-data.length%3)%3);
+    const sum=check(data,visible).toString(16).padStart(8,'0');
+    const text=visible+'\n'+line+'\n〔XQ2·'+sum+'〕';
+    return {ok:true,theme:'xQc · AI 解码',voice:'xqc',readable:true,custom:false,visible,text,portable:true,offset,chars:[...plain].length,length:[...text].length};
+  }
+  function readPacket(cipher,marker){
+    const lines=cipher.slice(0,marker.index).trim().split(/\r?\n/);
+    const visible=lines.shift().trim(),line=lines.join('').replace(/\s/gu,'');
+    if(!/^[A-Za-z0-9+/]+={0,2}$/.test(line)||line.length%4!==0)throw Error(corrupt);
+    const data=unbase64(line.replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_'));
+    if(check(data,visible)!==parseInt(marker[1],16))throw Error(corrupt);
+    let plain=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(data);
+    if(visible.endsWith(utf8Json))plain=JSON.parse(plain);
+    if(typeof plain!=='string'||!plain.length)throw Error(corrupt);
+    return {ok:true,plain,text:plain,portable:true,visible,voice:'xqc',readable:true,theme:'xQc · AI 解码',chars:[...plain].length};
+  }
+  // xQc 的台词直读模式。正文承载语义，AI 无需解码。只记录改写处的逆操作，
+  // 避免把整篇长文再以不可见字符塞进 AI 的上下文。偏移、长度均按 UTF-16 计。
+  const leads=[
+    ['Chat，chat，听我说。等一下，我才刚张嘴，右边已经有人在打答案了。Bro，我第一句话说到一半你就知道我要问什么了？来来来，先把你刚才打的留在输入框里，别发，我想看我说完以后你会不会把它删掉。Okay，我把麦拉近一点，刚才声音有点炸。现在就咱俩，假设你坐在我旁边，我转过来跟你说这么一句，你听完整句再接，尤其是最后面那几个字，别给我在半道上拐走了。准备好了？好，我说的是——','Chat, chat, listen. Bro, you started typing before I even got to the question. Leave it in the box for one second. I wanna see if you still hit send after you hear the whole thing. Okay, here we go. '],
+    ['WAIT，等一下，Chat！谁把刚才那个片段剪掉后半截发出去了？我说为什么每个人回我的东西听着都有点对，又跟我想说的差那么一点点。Dude，差的就是你们剪掉的那半截啊！好好好，我不看右边了，我把窗口拖走，你们看我手，我真拖走了。咱们从头走一遍，这次我尽量一口气讲完。你就当我现在在语音里单独跟你说话，听到最后再回我，别被我中间突然拔高的音量带跑。来，重点来了。','WAIT, wait, chat. Who clipped that and cut off the second half? Now I get why every reply felt just a little off. Okay, I moved the chat window. Let me get through this in one breath. Here goes. '],
+    ['Yo，Chat，认真的，我刚看见有人打了个“懂了”。你懂什么了啊，我这边麦克风刚才是关着的，灯都没亮！等一下，现在呢？听得见了？Okay，漂亮。刚才那一遍我对着一个关掉的麦克风讲得特别流畅，现在真要再说一遍我反而有点卡。Bro，给我一秒，我在找刚才那句话。找到了，找到了。你们就顺着我下面这段话往下听，等我停下来再接着聊，跟平时一样就好。是这么回事，','Yo, chat, for real, somebody said “got it” while my mic was muted. How? The light was off! Okay, is it on now? Good. Give me one second, I actually had the words lined up perfectly a second ago. Here they are. '],
+    ['Bro，听我说完，听我说完。Chat，我知道我讲话有时候前面跑得太快，到最后所有字挤在一起，你们得把回放调到零点五倍速。行，这回我放慢一点。刚才谁把速度又调到两倍了？我听见自己的声音了，跟个水壶一样！好，关掉，关掉，回来。现在我只讲眼前这件事，你把我这段从头听到尾，想一下如果是你坐在我对面，你会怎么回。Okay，麦开着，声音也对，我要说的是——','Bro, hear me out, hear me out. Chat, I know I speed up and you end up watching the clip at half speed. Who just played that back at double speed? I sound like a kettle! Okay, we are good. Here is what I wanted to say. ']
+  ];
+  const requests=[
+    ['请问一下','我就问一句，'],['请问','我就问一句，'],['我想知道','我就想问，'],
+    ['能不能帮我','能帮我'],['你可以帮我','你能帮我'],['麻烦你帮我','帮我'],
+    ['请帮我','帮我'],['帮我写一封','给我写封'],['帮我写一个','给我写个'],
+    ['帮我写一份','给我写份'],['帮我写一段','给我写段'],['帮我做一个','给我做个'],
+    ['帮我生成','给我生成'],['帮我解释一下','跟我讲讲'],['请解释一下','给我讲讲'],
+    ['请把','帮我把'],['请用','用'],['请给我','给我'],['我希望你能','我想让你'],
+    ['为什么','到底为什么'],['怎么办','这咋办'],['我觉得','我跟你说，我觉得'],
+    ['今晚上','今天晚上'],['明晚上','明天晚上'],['今晚','今天晚上'],['明晚','明天晚上'],
+    ['今天晚上','今晚'],['明天晚上','明晚'],['仅用于','只用于'],['本轮','这轮'],['另外，','还有啊，']
+  ];
+  function xqcReply(plain,seed,portable,offset){
+    const variant=(seed+offset)%leads.length;
+    if(portable)return xqcPacket(plain,variant,offset);
+    const edits=[0xc2];
+    function number(n){
+      while(n>=128){edits.push((n&127)|128);n>>>=7;}
+      edits.push(n);
+    }
+    let visible='',at=0;
+    function change(start,end,replacement){
+      const original=pack(plain.slice(start,end));
+      number(start-at);number(replacement.length);number(original.length);
+      for(const b of original)edits.push(b);
+      visible+=plain.slice(at,start)+replacement;
+      at=end;
+    }
+    const body=plain.trim(),start=plain.length-plain.trimStart().length,end=start+body.length;
+    const zh=/\p{Script=Han}/u.test(body);
+    const block=/^(?:[#>{\[]|[-*] |\d+[.)、]|~~~|\x60\x60\x60|<\w)|[\n\r]/u.test(body);
+    const lead=leads[variant][zh?0:1];
+    change(0,start,body?(block?lead.trimEnd()+'\n':lead):'Chat，chat……');
+    // 不在引用、代码、列表和用户要求逐字处理的素材中插话。
+    const barrier=body.search(/["“「『《\x60（(【\[\n\u{e0100}-\u{e01ef}]|[：:](?!\d)|原样|逐字|照抄|翻译|转述|复述|粘贴|https?:\/\//u);
+    const head=block?'':body.slice(0,barrier<0?body.length:barrier);
+    const first=requests.find(([word])=>head.startsWith(word)&&head.length>word.length);
+    if(zh&&first)change(start,start+first[0].length,first[1]);
+    const limit=/[，。！？；](?=不要|别|不能|不超过|不允许|不得|严禁|必须|最多|至少|只用|只需|只给|只写|记得|务必|注意|保留|控制在|字数|预算)/u.exec(head);
+    const pause=limit||/[。！？](?=[\p{L}\p{N}])|，(?=然后|还有|记得|顺便|时间|地点|语气|要求|再帮我|本轮)/u.exec(head);
+    if(zh&&pause&&start+pause.index>=at){
+      const pos=start+pause.index,mark=pause[0]==='，'?'。':pause[0];
+      const beat=limit?['Wait，这条很关键，','Bro，重点来了，','等下等下，重点是，','Chat，这条别漏，']:
+        ['Wait，','Chat，听好了，','Wait，听我说完，','Yo，'];
+      change(pos,pos+1,mark+beat[variant]);
+    }else if(!zh&&!block){
+      const cut=/[,.!?] +(?=do not |don't |never |keep |only |no more than |at least |make sure |without )/iu.exec(head);
+      if(cut)change(start+cut.index,start+cut.index+cut[0].length,(cut[0][0]===','?'.':cut[0][0])+' Wait, this part matters — ');
+    }
+    // 嵌套密文中的保留字符只参与还原，避免它们和本次的编码混在一起。
+    for(const m of plain.matchAll(/[\u{e0100}-\u{e01ef}]+/gu)){
+      change(m.index,m.index+m[0].length,'…');
+    }
+    if(end<plain.length)change(end,plain.length,'');
+    visible+=plain.slice(at);
+    const frame=new Uint8Array(edits.length+4);
+    frame.set(edits);
+    new DataView(frame.buffer).setUint32(edits.length,check(frame.subarray(0,-4),visible));
+    // 将短句版的还原数据放在开场白内，正文可以连续阅读。
+    const split=visible.search(/[,，]/)+1;
+    const text=visible.slice(0,split)+invisible(frame)+visible.slice(split);
+    return {ok:true,theme:'xQc · 保留原意',voice:'xqc',readable:true,custom:false,visible,text,portable,offset,chars:[...plain].length,length:[...text].length};
+  }
+  function readXqc(body,frame){
+    const stop=frame.length-4;
+    if(stop<4||frame[0]!==0xc2||check(frame.subarray(0,stop),body)!==new DataView(frame.buffer,frame.byteOffset,frame.byteLength).getUint32(stop))throw Error(corrupt);
+    let i=1,pos=0,plain='';
+    function number(){
+      let n=0;
+      for(let place=1;place<=2**28&&i<stop;place*=128){
+        const b=frame[i++];n+=(b&127)*place;
+        if(b<128)return n;
+      }
+      throw Error(corrupt);
+    }
+    while(i<stop){
+      const to=pos+number(),skip=number(),bytes=number();
+      if(to+skip>body.length||i+bytes>stop)throw Error(corrupt);
+      plain+=body.slice(pos,to)+unpack(frame.subarray(i,i+bytes));
+      pos=to+skip;i+=bytes;
+    }
+    plain+=body.slice(pos);
+    return {ok:true,plain,text:plain,portable:false,visible:body,voice:'xqc',readable:true,theme:'xQc · 保留原意',chars:[...plain].length};
+  }
+  function encrypt(plain,options={}) {
+    if(typeof plain!=='string'||plain.length===0)return {ok:false,error:'请先输入原话。'};
+    const portable=!!options.portable, offset=Number.isSafeInteger(options.offset)?Math.abs(options.offset):0;
+    if(Object.hasOwn(options,'visibleText'))return freeReply(plain,options.visibleText,portable,offset,'custom','自定义');
+    const data=pack(plain),seed=crc(data),mask=crc(data.subarray(1))&15;
+    if(options.voice==='xqc'&&options.readable===true)return xqcReply(plain,seed,portable,offset);
+    const index=selectScene(plain,seed,offset,options);
+    const voiceIndex=voices.findIndex(v=>v.id===options.voice);
+    if(options.voice==='xqc')return freeReply(plain,streams[index*4+(seed+offset)%4],portable,offset,'xqc',themes[index]);
+    if(voiceIndex>0)return freeReply(plain,phrases[themes[index]][voiceIndex-1],portable,offset,options.voice,themes[index]);
+    const r=reply(index,(data[0]^mask)&15);
+    const frame=new Uint8Array(data.length+4);
+    frame.set(data);
+    frame[0]=0xb0|(data[0]>>>4);
+    new DataView(frame.buffer).setUint32(data.length,check(data,r.visible));
+    // 第一字节低四位仅由可见短句携带。将其删去后，编号或不可见部分都无法单独解码。
+    let text;
+    if(portable)text=r.visible+'\n〔AI1-'+base64(frame)+'〕';
+    else{
+      // 把选择符放在第一个标点后，保留完整句尾，减少应用自动裁剪尾部的影响。
+      const pos=r.visible.search(/[。？，]/u)+1;
+      text=r.visible.slice(0,pos)+invisible(frame)+r.visible.slice(pos);
+    }
+    return {ok:true,...r,voice:"ai",text,portable,offset,chars:[...plain].length,length:[...text].length};
+  }
+  function decrypt(cipher){
+    if(typeof cipher!=='string'||!cipher.trim())return {ok:false,error:'请粘贴完整密文。'};
+    try{
+      const raw=cipher.replace(/\s+/gu,'');
+      const packet=/〔XQ2·([0-9a-f]{8})〕\s*$/u.exec(cipher);
+      if(packet&&!reserved.test(cipher))return readPacket(cipher,packet);
+      const freeCode=/〔AI2-([\w\s-]+)〕\s*$/u.exec(cipher);
+      if(freeCode&&!reserved.test(cipher)){
+        const body=cipher.slice(0,freeCode.index).replace(/\r?\n$/u,'');
+        return readFree(body,unbase64(freeCode[1].replace(/\s/gu,'')),true);
+      }
+      const code=/〔AI1-([\w-]+)〕$/u.exec(raw);
+      let body,frame;
+      if(code&&!reserved.test(cipher)){body=raw.slice(0,code.index);frame=unbase64(code[1]);}
+      else{
+        const hidden=raw.match(/[\u{e0100}-\u{e01ef}]+/gu);
+        if(!hidden){
+          if(raw.includes('〔XQ2·')||cipher.includes(decodeHint))throw Error(corrupt);
+          if(byVisible.has(normalize(raw))||presetBodies.has(normalize(raw))||leads.flat().some(s=>normalize(raw).startsWith(normalize(s))))return {ok:false,kind:'stripped',error:'只收到了可见正文，编码数据已丢失。请让发送者复制兼容版。'};
+          if(/〔AI2-|〔AI1-|【AI1-|\[AI1-|AI1-[\w-]+〕/u.test(raw))throw Error(corrupt);
+          return {ok:false,kind:'plain',error:'这段文字没有本页的编码数据，可以作为原话生成密文。'};
+        }
+        frame=unpackInvisible(hidden.join(''));
+        if(frame[0]===0xc2)return readXqc(cipher.replace(/[\u{e0100}-\u{e01ef}]+/gu,'').trim(),frame);
+        if(frame[0]===0xc1)return readFree(cipher.replace(/[\u{e0100}-\u{e01ef}]+/gu,''),frame,false);
+        body=raw.replace(/[\u{e0100}-\u{e01ef}]+/gu,'');
+      }
+      const r=byVisible.get(normalize(body));
+      if(!r||frame.length<5||(frame[0]&0xf0)!==0xb0)throw Error(corrupt);
+      const data=frame.slice(0,-4);
+      data[0]=((data[0]&15)<<4)|(getNibble(r)^(crc(data.subarray(1))&15));
+      const expected=new DataView(frame.buffer).getUint32(data.length);
+      if(check(data,r.visible)!==expected)throw Error(corrupt);
+      const plain=unpack(data);
+      return {ok:true,plain,text:plain,portable:!!code,chars:[...plain].length,...r};
+    }catch(e){return {ok:false,kind:'corrupt',error:e.message||corrupt};}
+  }
+  return {encrypt,decrypt,challengeCipher,detectScene,writingSignals,voices,themes:Object.freeze(themes),sceneCount:scenes.length};
+})();
+if(typeof module!=='undefined')module.exports=FlavorText;
+</script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), api=FlavorText;
+const empty=$('quote').cloneNode(true);
+let portable=false,offset=0,current=null,timer,custom=false;
+let usualPortable=false,aiPortable=true;
+for(const v of api.voices)$('voiceStyle').add(new Option(v.name,v.id));
+function alertText(id,message=''){
+  $(id).textContent=message;$(id).hidden=!message;
+}
+function notice(t){
+  clearTimeout(timer);alertText('notice',t);
+  timer=setTimeout(()=>alertText('notice'),2400);
+}
+function readable(){
+  return !custom&&$('voiceStyle').value==='xqc'&&$('xqcReadable').checked;
+}
+function updateTip(){
+  const keep=readable();
+  portable=keep?aiPortable:usualPortable;
+  $('short').textContent=keep?'台词直读':'短句版';
+  $('portable').textContent=keep?'AI 解码版':'兼容版';
+  $('short').setAttribute('aria-pressed',String(!portable));
+  $('portable').setAttribute('aria-pressed',String(portable));
+  $('xqcWarning').hidden=!keep;
+  $('xqcWarning').textContent=portable?'原话已编码 · 任何人都能解码':'原意可见 · 其他人也能读懂';
+  $('xqcHint').textContent=!keep?'打开后，复制一次密文就能发给 AI。可选 AI 解码或直接读懂台词。':
+    portable?'把整段密文粘给能用工具的 AI，它可以按台词里的说明解出原文。':'用 xQc 的语气说出原意。AI 无需解码，复制前请核对预览。';
+  $('modeTip').textContent=keep?
+    (portable?'请整段复制。AI 如果无法解码或读错了，试试“台词直读”。':'点“复制密文”直接粘给 AI。逐字还原请保留不可见字符。'):
+    (portable?'请连同可见编号一起复制。适合会过滤不可见字符的平台。':'含不可见字符，请复制全文。转发后若无法还原，请改用兼容版。');
+  $('visibleLimit').textContent=portable?'兼容版会在你的正文下方添加可见编号。':'短句版会把原话藏在不可见字符里，保留你写的正文。';
+}
+function formatLabel(r){
+  return r.readable?(r.portable?'AI 解码版':'台词直读'):(r.portable?'兼容版':'短句版');
+}
+function showDetection(){
+  const s=$('plain').value, prefer=$('preferSimilar').checked;
+  const d=api.decrypt(s), scene=api.detectScene(s);
+  $('plainTip').hidden=!d.ok;
+  $('plainLabel').textContent=d.ok?'已检测到'+formatLabel(d)+'密文':'';
+  const topic=scene.theme&&!d.ok ? scene.theme:null;
+  $('sceneDetect').textContent=d.ok?'密文 · '+d.theme:!s?'':topic?'识别到 · '+topic:'通用场景';
+  $('sceneHint').textContent=!prefer?'仅生成通用回复，避免透露原话主题。':
+    !s?'根据原话选择话题，换场景时优先选相近内容。':
+    d.ok?'可以直接还原，也可以把这段密文再次加密。':
+    topic?'匹配到「'+scene.hits.join('」「')+'」'+(scene.matches.length>1?'，也涉及'+scene.matches.slice(1,3).join('、')+'。':'。'):
+    '没有明确的场景线索，将使用通用回复，仍可逐字还原。';
+  const keep=readable();
+  $('xqcPanel').hidden=custom||$('voiceStyle').value!=='xqc';
+  updateTip();
+  $('swap').textContent=!keep&&prefer&&topic?'换个相近场景':'换个说法';
+  $('swap').hidden=custom;
+  $('preferences').hidden=$('sceneHint').hidden=custom||keep;
+  const cues=api.writingSignals(s);
+  $('signals').hidden=!s||!!d.ok;
+  $('signalSummary').textContent='AI 味检测 · '+(cues.length?cues.length+' 类表达特征':'未发现明显表达特征');
+  $('signalDetail').textContent=[...cues.map(({label,example})=>label+'  ·  「'+example+'」'),'仅检查措辞和句式，无法判断作者或来源。'].join('\n');
+}
+function refresh(){
+  current=null;offset=0;
+  $('plainCount').textContent=[...$('plain').value].length+' 字';
+  $('quote').className='empty';
+  $('quote').replaceChildren(...empty.cloneNode(true).childNodes);
+  $('meta').hidden=true;
+  for(const id of ['copy','check','swap'])$(id).disabled=true;
+  alertText('inputError');
+  showDetection();
+  if(!$('asPlain').hidden)updateTransfer();
+}
+function generate(){
+  const s=$('plain').value;
+  if(!s.length){refresh();alertText('inputError','请输入想加密的文字。');$('plain').focus();return;}
+  const opts={portable,offset,voice:$('voiceStyle').value,preferSimilar:$('preferSimilar').checked,readable:readable()};
+  if(custom)opts.visibleText=$('customVisible').value;
+  const r=api.encrypt(s,opts);
+  if(!r.ok){refresh();alertText('inputError',r.error);if(custom)$('customVisible').focus();return;}
+  if(!r.ok||api.decrypt(r.text).plain!==s){
+    refresh();alertText('inputError','未能完整回读原话，请改用另一种格式。');return;
+  }
+  current=r;
+  $('quote').className=r.voice==='xqc'?'long':'';$('quote').textContent=r.text;
+  if(portable){
+    const sentence=r.visible,code=r.text.slice(sentence.length+1);
+    const n=document.createElement('code');n.textContent=code;
+    $('quote').replaceChildren(document.createTextNode(sentence+'\n'),n);
+  }
+  $('quote').scrollTop=0;
+  $('count').textContent=r.theme+' · 正文 '+[...r.visible].length+' 字 · 全文 '+r.length+' 字';
+  $('editCover').textContent=custom?'继续编辑':'编辑正文';
+  $('editCover').hidden=!!r.readable&&portable;
+  $('meta').hidden=false;
+  for(const id of ['copy','check','swap'])$(id).disabled=false;
+  alertText('inputError');
+}
+function format(isPortable){
+  if(readable())aiPortable=isPortable;
+  else usualPortable=isPortable;
+  updateTip();
+  if(current)generate();
+}
+function clearResult(){
+  $('decodeResult').hidden=true;$('decoded').textContent='';alertText('decodeMsg');
+  $('readHint').hidden=true;$('asPlain').hidden=true;$('readLabel').textContent='';
+}
+function updateTransfer(){
+  const swap=$('plain').value&&$('plain').value!==$('in').value;
+  $('asPlain').textContent=swap?'互换两框并生成密文 ↑':'作为原话生成密文 ↑';
+}
+function inspectReader(){
+  clearResult();
+  const s=$('in').value;
+  if(!s.length)return;
+  const d=api.decrypt(s);
+  if(!d.ok&&d.kind!=='plain'){
+    alertText('decodeMsg',d.error);
+    return;
+  }
+  $('readHint').hidden=false;
+  if(d.ok){
+    $('readLabel').textContent='已检测到完整'+formatLabel(d)+'密文 · '+d.theme;
+  }else{
+    const scene=api.detectScene(s);
+    $('readLabel').textContent='检测到普通文字'+(scene.theme?' · '+scene.theme:'')+'。若这是密文，可能已丢失不可见字符，请对方改发兼容版。';
+    $('asPlain').hidden=false;updateTransfer();
+  }
+}
+function decode(){
+  clearResult();
+  const d=api.decrypt($('in').value);
+  if(d.kind==='plain'){inspectReader();$('asPlain').focus();return;}
+  if(!d.ok){alertText('decodeMsg',d.error);return;}
+  $('status').textContent='✓ 已还原 '+d.chars+' 字 · '+formatLabel(d);
+  $('decoded').textContent=d.plain;$('decodeResult').hidden=false;
+}
+async function copy(text,node){
+  try{await navigator.clipboard.writeText(text)}
+  catch{
+    const s=getSelection(),r=document.createRange();r.selectNodeContents(node);
+    s.removeAllRanges();s.addRange(r);
+    let copied=false;
+    try{copied=document.execCommand('copy')}catch{}
+    if(!copied){notice('已选中，请手动复制全文');return;}
+    s.removeAllRanges();
+  }
+  notice(node===$('decoded')?'原话已复制':'完整密文已复制');
+}
+function openReader(){
+  $('in').focus({preventScroll:true});
+  $('read').scrollIntoView({block:'center'});
+}
+$('plain').oninput=refresh;
+function chooseCustom(enabled,edit=false){
+  const prior=current;
+  if(enabled&&prior&&!prior.custom&&!(prior.readable&&prior.portable)&&(edit||!$('customVisible').value)){
+    if($('customVisible').value&&$('customVisible').value!==prior.visible&&!confirm('用当前生成的正文替换之前写的可见文字吗？'))return;
+    $('customVisible').value=prior.visible;
+  }
+  custom=enabled;
+  $('xqcReadable').checked=false;
+  $('customVisibleMode').setAttribute('aria-pressed',String(custom));
+  $('customVisibleMode').textContent=custom?'返回预设':'自定义可见文字';
+  $('customVisibleBox').hidden=!custom;
+  $('voiceStyle').disabled=custom;
+  refresh();
+  if(custom)$('customVisible').focus();
+  if(prior&&(!custom||$('customVisible').value))generate();
+}
+$('voiceStyle').onchange=()=>{
+  $('xqcReadable').checked=false;
+  offset=0;showDetection();if(current)generate();
+};
+$('xqcReadable').onchange=()=>{
+  aiPortable=true;
+  offset=0;showDetection();if(current)generate();
+};
+$('customVisibleMode').onclick=()=>chooseCustom(!custom);
+$('editCover').onclick=()=>custom?$('customVisible').focus():chooseCustom(true,true);
+$('customVisible').oninput=refresh;
+$('clearCover').onclick=()=>{$('customVisible').value='';refresh();$('customVisible').focus()};
+$('preferSimilar').onchange=()=>{
+  offset=0;showDetection();
+  if(current)generate();
+};
+$('clear').onclick=()=>{$('plain').value='';$('xqcReadable').checked=false;refresh();$('plain').focus()};
+$('encrypt').onclick=generate;
+$('swap').onclick=()=>{offset++;generate()};
+$('short').onclick=()=>format(false);
+$('portable').onclick=()=>format(true);
+$('copy').onclick=()=>copy(current.text,$('quote'));
+$('goRead').onclick=openReader;
+$('openCipher').onclick=()=>{
+  const old=$('in').value;
+  $('in').value=$('plain').value;
+  if(old&&old!==$('plain').value){$('plain').value=old;refresh();}
+  decode();openReader();
+};
+$('check').onclick=()=>{$('in').value=current.text;decode();openReader()};
+$('decode').onclick=decode;
+$('clearRead').onclick=()=>{$('in').value='';clearResult();$('in').focus()};
+$('in').oninput=inspectReader;
+$('asPlain').onclick=()=>{
+  const s=$('in').value, old=$('plain').value;
+  if(api.decrypt(s).kind!=='plain')return;
+  $('plain').value=s;
+  $('in').value=old&&old!==s?old:'';
+  inspectReader();refresh();generate();
+  $('quote').scrollIntoView({block:'center'});
+};
+$('copyPlain').onclick=()=>copy($('decoded').textContent,$('decoded'));
+for(const [id,fn] of [['plain',generate],['customVisible',generate],['in',decode]])$(id).onkeydown=e=>{
+  if(e.key==='Enter'&&!e.isComposing&&(e.ctrlKey||e.metaKey)){e.preventDefault();fn();}
+};
+if(location.protocol==='https:'||location.protocol==='http:'){
+  const share=document.createElement('button');
+  share.type='button';
+  share.id='shareSite';
+  share.className='action secondary';
+  share.title='只复制网站地址，不含原话和密文';
+  share.innerHTML='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14l4-4m-5 1 6-6a4 4 0 0 1 6 6l-4 4m-2-2-6 6a4 4 0 0 1-6-6l4-4"/></svg>复制网址';
+  share.onclick=async()=>{
+    const url=location.origin+location.pathname+($('game').hidden?'':'#play');
+    try{await navigator.clipboard.writeText(url);notice('网址已复制，不含原话和密文');}
+    catch{window.prompt('复制这个网址，分享给朋友',url);}
+  };
+  document.querySelector('header .top').append(share);
+}
+format(false);refresh();
+})();
+</script>
+<!-- 玩法起 -->
+<script>
+'use strict';
+const MemeBook=(()=>{
+  // 日期表示传播记录所在月份，后续只追加条目，公开的分享码保持不变。
+  const refs={
+    duck:['11','澎湃新闻 · 媒体','https://www.thepaper.cn/newsDetail_forward_34406855'],
+    web:['10','娱乐资本论 · 澎湃新闻','https://www.thepaper.cn/newsDetail_forward_34318871'],
+    oct:['10','数英 · 10 月热词','https://www.digitaling.com/articles/1609089.html'],
+    nov:['11','数英 · 11 月热词','https://www.digitaling.com/articles/1632203.html'],
+    chain:['10','数英 · 假期热词','https://www.digitaling.com/articles/1596069.html'],
+    noodle:['10','抖音 · 传播实例','https://www.douyin.com/video/7698785456611473882'],
+    awards:['12','《语言文字周报》· 澎湃新闻','https://m.thepaper.cn/newsDetail_forward_34667476'],
+    year:['12','《咬文嚼字》· 中新网','https://www.chinanews.com.cn/cul/2026/12-01/10740583.shtml'],
+    year2:['12','《咬文嚼字》· 澎湃新闻','https://www.thepaper.cn/newsDetail_forward_34600004'],
+    reply:['11','澎湃新闻 · 政务','https://www.thepaper.cn/newsDetail_forward_34427105'],
+  };
+  const ranks=['小众','热门','出圈','现象级'];
+  // 独立代码、品质、相近话题组、原句、场景标注、可见推理线索、出处说明、来源索引
+  const entries=[
+    ['K7MP',3,1,'我画地为牢啊，厉娜！','老朋友断联 难过','你似乎还停在那段友情结束的地方。｜困住你的那道边界，恰好是你亲手划下的。','芒果 TV《后会友期》中，许飞对厉娜的倾诉。后来网友把名字放在句末表达遗憾。','duck'],
+    ['Q9VH',2,1,'我画地为牢，厉娜点了麦当劳。','朋友 聊天','两人应对重逢的方式差异很大。一位还在反复回想过去，另一位已经打开外卖软件。把二者连起来读，结尾甚至押韵。','网友把许飞的倾诉和厉娜回房后点餐的片段拼在一起，形成谐音笑点。','reply'],
+    ['D6NF',0,1,'很抱歉断货了，厉娜','道歉 抱歉','建议先向这位老朋友表达歉意，再说明库存情况。毕竟，她当年喜欢的那份小吃，如今连门店都补不过来了。','绝味鸭脖在小红书回应鸭舌缺货时，借用了综艺里的句尾称呼。','duck'],
+    ['W8JA',1,1,'我先睡了厉娜','晚安 睡眠','如果这是一条睡前发出的消息，建议保留那两个像句号一样的人名用字。哪怕对方没有回复，也算给今天的对话收了个尾。','《后会友期》走红后，网友用节目里的称呼给日常消息收尾。','reply'],
+    ['N3RP',0,1,'今天地铁好挤啊厉娜','地铁 迟到','建议把这条通勤消息分成两层。前半句交代车厢里人与人之间的距离，最后两个字负责交代你在向谁诉苦。','《后会友期》走红后的日常接梗，澎湃号文章收录了这条通勤版。','reply'],
+    ['F2TY',3,2,'贵是贵了点，但下午干活不烧心。','下馆子 吃饭','如果要写一条真实的回头客评价，可以先承认价格劣势，再从饭后的胃部感受解释你为什么愿意多付一点。','经营类 AI 短剧里，食客试过低价摊位后回到老店的常见台词。','chain'],
+    ['M4VE',2,2,'宁可少挣点，也不能坏了规矩。','预算 选择','当利润和经营底线发生冲突，建议先明确能让步的那一项。少收几块钱的损失，比破坏长期承诺更容易弥补。','市井经营类 AI 短剧的摊主台词，后被用于评论区接龙。','chain'],
+    ['Z7DW',1,2,'怕，更怕账本不清。','账单 整理','在回答是否担心亏损时，可以先坦诚承认，再补充一个更具体的风险。｜真正让你睡不着的，是每天收支都对不上。','短剧“规矩体”中回答亏损问题的常见变体，见数英汇总的评论区用法。','chain'],
+    ['G3XN',1,2,'剩下怎么办？倒掉，人不能没良心。','选择 怎么办','面对当天没卖完的食物，建议直接说明处理方式。｜放弃这部分库存，能避免把成本转嫁给第二天来的顾客。','AI 餐饮短剧常见问答，娱乐资本论将它收录为“烧心体”例子。','web'],
+    ['R5BA',0,2,'接，只接自己能拿住的。','工作 需求 边界','面对突然出现的大订单，你可以先给出肯定答复，再把承接上限限定在团队实际能完成的范围内。','摊主面对大单时的克制回答，出现在经营短剧台词接龙里。','chain'],
+    ['U7ER',2,3,'多吃方便面，方便多见面。','约饭 邀约 见面','这句邀约可以再自然一点。试着让同一个词先指向速食，随后表达时间充裕，最后落到两个人坐在一起。','抖音“面要多吃”短视频文案。谐音让一顿简单的饭变成了见面的理由。','noodle'],
+    ['H6SQ',1,3,'我们只是店客关系，这位顾客请你自重。','朋友关系 聊天','如果熟客的一句“吃腻了”让你有些受伤，可以把称呼换回交易双方的正式身份。越客气，读起来越像分手。','“沙县爱情文学”虚构聊天截图。店主和熟客把一次换口味聊成了感情纠纷。','oct'],
+    ['P9AX',1,3,'护送太子回京','出行 行程','这份跨城出行方案有两个关键点。乘客拥有皇位继承权，沿途协作的品牌需要确保他平安返回都城。','《两京十五日》剧情衍生口号，李子园发起，多家品牌接力。','nov'],
+    ['B3LC',2,3,'已严肃品鉴，不烧心。','吃饭 约饭','建议用一份正式验收报告的语气评价刚入口的那一口饭。先确认评测已经完成，再给出身体感受方面的结论。','吃饭视频里的反差式点评，网友把正式语气移植到生活小事上。','awards'],
+    ['S8FK',0,3,'会得才写，不会的不碰。','考试 作业 复习','如果把摊主限制接单量的原则迁移到考场，可以先处理有把握的题目，再明确拒绝自己完全陌生的部分。','娱乐资本论记录的短剧台词二创，把做生意的规矩套到了写作业上。','web'],
+    ['J5UT',3,4,'夯爆了！','朋友 视频 评价','如果你想表达最高等级的认可，可以借用一个原本和压实地基有关的字，再把程度推到极致。','网络评级用语。舞台、美食等场景都能使用，《咬文嚼字》年度榜收录。','year'],
+    ['V6KY',2,4,'前途一片红果','视频 文案','这句评价保留了祝福前程的语气，却把最后两个字换成一个短剧平台。它适合送给能接上每一句摊主台词的人。','网友调侃熟悉红果短剧套路的人，把传统祝福语改成了平台名。','nov'],
+    ['A4EZ',1,4,'神之八秒','视频 文案','如果一个没有台词的舞台瞬间值得反复回放，可以直接用持续时间为它命名。整段甚至不到十秒。','从练习生舞台高光片段衍生，后来也形容短暂而惊艳的瞬间。','oct'],
+    ['T2GH',1,4,'蓝色大肥鱼','模型 聊天','当聊天模型面对自己的品牌图标时，它给出的描述包含颜色、体型和一个不太准确的动物分类。图标其实画的是鲸。','网友流传的 DeepSeek 识图截图衍生昵称，数英记录了相关二创。','oct'],
+    ['L9WU',0,4,'肌肉比心','照片 视频 表达','如果想让照片里的爱心更有力量感，建议让一只手完成半边轮廓，另一半交给弯曲上臂时隆起的部分。','社交平台拍照姿势，运动品牌和艺人照片带动了模仿。','nov'],
+    ['Y7NC',3,5,'爱你老己，明天见。','晚安 情绪','把剥好的柚子留给自己，也可以算一次认真表达爱意。睡前不妨把自己当成老朋友，顺便约好第二天再见。','网友把游戏告别语换了一个字，配在为自己剥柚子的内容里。12 月年度盘点再次收录。','awards'],
+    ['C8BM',2,5,'幸福者退让','选择 情绪','如果家里还有人在等你吃饭，一次陌生人的挑衅就未必值得回应。｜及时抽身可以保护原本安稳的生活。','短视频里的避让说法，引起过关于人际边界的讨论。它是网络观点。','awards'],
+    ['X5QA',2,5,'不吃压力','工作 压力','面对上级的刁难，你可以把对方抛来的紧张感想象成递到面前的一道菜。你有权选择一口也不动。','网友用来形容阿凡提巧妙化解刁难的说法，入选 12 月网络流行语榜。','awards'],
+    ['E2SW',1,5,'纯过日子人','下班 休息','比起把生活拍得好看，你更关心今天菜价、几点下班和今晚能睡多久。这样的自我介绍可以短到只剩一种生活态度。','年轻人分享平凡生活时的自称，入选《语言文字周报》年度网络流行语榜。','awards'],
+    ['K3VF',1,5,'慌啥子嘛','心情 焦虑','当朋友明显有些着急时，一句带川渝口音的反问，可能比列出五条缓解焦虑的建议更有用。','川渝口语，随困困羊的同名歌曲和《走马上任》推广再次传播。','nov'],
+    ['D5HK',3,6,'拿到大结果了。','工作 进度同步','把今天终于抢到车票这件事写成一份成功学战报。请保留那种刚谈成一笔巨额生意的口吻。','原本形容开大单，后来网友用它庆祝日常小事。12 月两份年度榜单都收录了这个梗。','awards'],
+    ['R8JP',1,6,'大后果','工作 选择','如果一心奔着成功去了，最后却付出了昂贵的代价，可以把庆功话术里的一个字换掉，保留夸张的规模感。','“大结果”的反向接梗，用来调侃追求回报却踩了坑。','awards'],
+    ['U4ZK',2,6,'中式 DNA 觉醒了','朋友 聊天','从嫌保温杯老气到主动泡上枸杞，这种偏好变化也可以解释为某种原先沉睡的文化基因开始发挥作用。','社交平台上关于中式生活习惯的自嘲，关键词收录于《咬文嚼字》年度榜。','year2'],
+    ['N7BY',1,6,'再见了我的奥德赛时期','毕业 工作 安排','毕业后那段居无定所、工作尚未稳定的漂泊终于结束了。如果想给它写句告别语，可以借用古希腊长途归乡的故事。','澎湃新闻收录的网友年度热词串联句，用漫长归途比喻成年过渡期。','awards'],
+    ['F9TR',2,6,'手搓 PPT','工作 文案 会议','当同事都在用一键生成时，你却从第一张白页开始，逐个拖动文本框。这个动作放在厨房里，通常用来做汤圆。','《咬文嚼字》记录的职场用法，强调演示文稿由本人逐页完成。','year']
+  ].map(([id,rank,group,plain,context,clue,source,key])=>{
+    const [month,credit,url]=refs[key];
+    return Object.freeze({id,rank,group,plain,context,clue,source,month,credit,url,code:'GW-'+id});
+  });
+  return {entries,ranks};
+})();
+if(typeof module!=='undefined')module.exports=MemeBook;
+(()=>{
+'use strict';
+const {entries,ranks}=MemeBook;
+const $=id=>document.getElementById(id);
+const byId=new Map(entries.map(x=>[x.id,x]));
+const key='aiwei.game.v1.';
+const memory=new Map();
+function read(k){
+  try{return localStorage.getItem(key+k)??memory.get(k)}
+  catch{$('noStore').hidden=false;return memory.get(k)}
+}
+function write(k,v){
+  memory.set(k,v);
+  try{localStorage.setItem(key+k,v)}
+  catch{$('noStore').hidden=false}
+}
+function result(entry){
+  const raw=read('answer.'+entry.id);
+  if(!raw)return null;
+  const [chosen,stamp,...ids]=raw.split('.');
+  if(!byId.has(chosen))return null;
+  // 旧记录只存了选择和时间，回看时不能随机补出当时的干扰项。
+  const complete=ids.length===3&&new Set(ids).size===3&&ids.includes(entry.id)&&
+    ids.includes(chosen)&&ids.every(id=>byId.has(id));
+  const offered=complete?ids:[...new Set([entry.id,chosen])];
+  return {correct:chosen===entry.id,chosen,stamp:Number(stamp)||0,offered,legacy:!complete};
+}
+function node(tag,cls,label){
+  const el=document.createElement(tag);
+  if(cls)el.className=cls;
+  if(label!==undefined)el.textContent=label;
+  return el;
+}
+function button(label,cls,action){
+  const el=node('button',cls,label);
+  el.type='button';el.onclick=action;return el;
+}
+function tier(n){return node('span','tier t'+n,ranks[n])}
+function mix(list){
+  const pool=list.slice();
+  for(let i=pool.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [pool[i],pool[j]]=[pool[j],pool[i]];
+  }
+  return pool;
+}
+function stats(){
+  const savedAt=new Map(),missedAt=new Map(),left=[];
+  let rightCount=0;
+  for(const e of entries){
+    const r=result(e);
+    if(!r){left.push(e);continue}
+    if(r.correct)rightCount++;
+    for(const id of r.offered){
+      if(r.correct||id===r.chosen)savedAt.set(id,Math.min(savedAt.get(id)??Infinity,r.stamp));
+      else missedAt.set(id,Math.max(missedAt.get(id)??0,r.stamp));
+    }
+  }
+  // 每句只收藏一次，其他题里得到的句子也从「错过的」中移除。
+  for(const id of savedAt.keys())missedAt.delete(id);
+  const recent=map=>[...map.keys()].sort((a,b)=>map.get(b)-map.get(a)).map(id=>byId.get(id));
+  const saved=recent(savedAt),missed=recent(missedAt);
+  $('ns').textContent=saved.length;$('nm').textContent=missed.length;
+  return {saved,missed,left,rightCount};
+}
+function copyValue(value,label){
+  navigator.clipboard?.writeText(value).then(()=>notice(label+'已复制'),()=>prompt('请复制'+label,value));
+  if(!navigator.clipboard)prompt('请复制'+label,value);
+}
+let timer;
+function notice(text){
+  clearTimeout(timer);$('notice').hidden=false;$('notice').textContent=text;
+  timer=setTimeout(()=>$('notice').hidden=true,2400);
+}
+const wall=$('quoteWall'),viewer=$('wallViewer');
+const effects=['青色墨点','蓝色拖影','紫色星芒','金色流光'];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let selected=new Set(),paused=false,wallFrame,wallHintTimer;
+function paintWall(){
+  cancelAnimationFrame(wallFrame);
+  wall.replaceChildren();
+  wall.hidden=!selected.size;
+  if(!selected.size)return;
+  // 在旋转前的坐标系中计算视口范围。每行复制一份，平移恰好一份的宽度后无缝循环。
+  const plane=node('div','wallTilt'),quotes=[...selected].map(id=>byId.get(id));
+  wall.append(plane);
+  const w=wall.clientWidth,h=wall.clientHeight,angle=16*Math.PI/180;
+  const span=w*Math.cos(angle)+h*Math.sin(angle)+4;
+  const extent=h*Math.cos(angle)+w*Math.sin(angle);
+  const step=Math.min(128,Math.max(82,w*.087));
+  const edge=Math.ceil(extent/2/step);
+  const middle=Math.max(0,Math.floor((h*Math.cos(angle)-step)/(2*step)));
+  const lanes=middle*2+1,perLane=Math.ceil(quotes.length/lanes);
+  plane.style.transform='rotate(-'+angle+'rad)';
+  const samples=quotes.map(e=>node('span','wallWord fx'+e.rank,e.plain));
+  plane.append(...samples);
+  const widths=samples.map(item=>parseFloat(getComputedStyle(item).width));
+  plane.replaceChildren();
+  if(!w||!h||widths.some(width=>!Number.isFinite(width)||width<=0))return;
+  for(let i=-edge;i<=edge;i++){
+    const track=node('div','wallTrack'),strip=node('div','wallStrip');
+    const start=(((i+middle)%lanes+lanes)%lanes)*perLane;
+    let width=0,j=0;
+    do{
+      const idx=(start+j%perLane)%quotes.length;
+      strip.append(samples[idx].cloneNode(true));
+      width+=widths[idx];j++;
+    }while(width<span+12||j%perLane);
+    const seconds=width/(22+(i+edge)%3*3);
+    track.style.left=-span/2+'px';
+    track.style.top=i*step+'px';
+    track.style.animationDuration=seconds+'s';
+    track.style.animationDelay=-seconds*((.38+(i+edge)*.618034)%1)+'s';
+    track.append(strip,strip.cloneNode(true));
+    plane.append(track);
+  }
+}
+function updateMotion(){
+  const pref=read('wallMotion');
+  paused=pref===undefined?reduced.matches:pref==='paused';
+  wall.classList.toggle('still',paused);
+  for(const btn of document.querySelectorAll('.motionSwitch')){
+    btn.textContent=paused?'播放':'暂停';
+    btn.setAttribute('aria-label',paused?'播放背景动画':'暂停背景动画');
+  }
+}
+function refreshWall(feedback){
+  const owned=new Set(stats().saved.map(e=>e.id));
+  selected=new Set((read('wall')||'').split('.').filter(id=>owned.has(id)));
+  if(!selected.size&&viewer.open)viewer.close();
+  $('wallActions').hidden=!selected.size;
+  $('wallCount').textContent=selected.size?'已选 '+selected.size+' 句':'';
+  clearTimeout(wallHintTimer);
+  const hint=selected.size?'全站显示，点击「已加入」可移出。':'点卡片上的「加入背景」，可以多选。';
+  $('wallHint').textContent=feedback||hint;
+  if(feedback)wallHintTimer=setTimeout(()=>$('wallHint').textContent=hint,2200);
+  for(const btn of $('records').querySelectorAll('.wallPick'))markPick(btn);
+  updateMotion();paintWall();
+}
+function markPick(btn){
+  const e=byId.get(btn.dataset.id),active=selected.has(e.id);
+  btn.setAttribute('aria-pressed',String(active));
+  btn.textContent=active?'✓ 已加入':'＋ 加入背景';
+  btn.title=(active?'移出背景':'加入背景')+' · '+effects[e.rank];
+  btn.setAttribute('aria-label',btn.title+' · '+e.plain);
+}
+function changeWall(id){
+  const ids=new Set((read('wall')||'').split('.').filter(id=>byId.has(id)));
+  if(!id)ids.clear();
+  else if(ids.has(id))ids.delete(id);
+  else ids.add(id);
+  write('wall',[...ids].join('.'));
+  refreshWall(!id?'背景已清空，收藏已保留。':ids.has(id)?'已加入背景 · '+effects[byId.get(id).rank]:'已移出背景，收藏已保留。');
+}
+$('clearWall').onclick=()=>changeWall();
+$('previewWall').onclick=()=>viewer.showModal();
+$('exitView').onclick=()=>viewer.close();
+for(const btn of document.querySelectorAll('.motionSwitch')){
+  btn.onclick=()=>{write('wallMotion',paused?'playing':'paused');updateMotion()};
+}
+reduced.addEventListener('change',updateMotion);
+window.addEventListener('resize',()=>{
+  if(!selected.size)return;
+  cancelAnimationFrame(wallFrame);
+  wallFrame=requestAnimationFrame(paintWall);
+});
+function card(e,collectible=false){
+  const box=node('article','gCard'),info=node('div','gInfo'),row=node('div','shareRow');
+  info.append(tier(e.rank),node('span','','2026 年 '+e.month+' 月 · '+FlavorText.challengeCipher(e).theme));
+  if(collectible){
+    const toggle=button('','wallPick',()=>changeWall(e.id));
+    toggle.dataset.id=e.id;
+    markPick(toggle);info.append(toggle);
+  }
+  const credit=node('a','credit','出处 · '+e.credit+' ↗');
+  credit.href=e.url;credit.target='_blank';credit.rel='noopener noreferrer';
+  const base=location.protocol.startsWith('http')?location.origin+location.pathname:'https://aiwei-lab.shipstatic.com/';
+  row.append(node('code','',e.code),button('复制礼包码','giftCopy',()=>copyValue(e.code,'礼包码')),
+    button('分享这题','giftLink',()=>copyValue(base+'#gift='+e.code,'挑战链接')));
+  box.append(info,node('h3','',e.plain),node('p','',e.source),credit,row);
+  return box;
+}
+function panel(title,detail,label,hash){
+  const el=node('div','gEnd'),link=node('a','buttonLink action',label);
+  link.href=hash;
+  el.append(node('h2','',title),node('p','gSmall',detail),link);return el;
+}
+function shelf(section){
+  const {saved,missed}=stats();
+  const known=section==='saved',all=known?saved:missed;
+  $('wallTools').hidden=!known||!saved.length;
+  const items=all.filter(e=>!$('tierFilter').value||e.rank===Number($('tierFilter').value));
+  $('shelfTitle').textContent=(known?'我的收藏':'错过的')+' · '+all.length+' 句';
+  $('shelfInfo').textContent=known?'答对收下全部三句，答错只收你选的那句。重复的句子只收藏一次。':'这里展示答错时没拿到的句子。原题不能重答，以后在其他题里拿到的句子会移入收藏。';
+  const list=$('records');list.replaceChildren();
+  if(!items.length){
+    if(!all.length)list.append(panel(known?'还没有收藏':'暂时没有错过的句子',known?'答完第一题，就能收下至少一句。':'答错时，没选中且还没收藏的句子会留在这里。','去挑战','#play'));
+    else list.append(node('p','gSmall','这个品质还没有记录。'));
+    return;
+  }
+  for(const e of items)list.append(card(e,known));
+}
+let current=null,section='write',gift='',choices=[],round=0;
+function pick(){
+  const {left}=stats();
+  const previous=byId.get(read('pending'));
+  if(previous&&!result(previous))return previous;
+  const picked=mix(left)[0];
+  if(picked)write('pending',picked.id);
+  return picked;
+}
+function navigate(hash){
+  if(location.hash===hash)render();
+  else location.hash=hash;
+}
+function next(){
+  current=null;
+  if(location.hash!=='#play')navigate('#play');
+  else render();
+  $('gTop').scrollIntoView({block:'start'});
+}
+function showRound(entry){
+  const {left,saved,missed,rightCount}=stats();
+  const board=$('stage').querySelector('.gBoard');
+  $('stage').querySelector('.gEnd')?.remove();
+  board.hidden=!entry;
+  if(!entry){
+    $('stage').append(panel('本期 '+entries.length+' 题已完成','答对 '+rightCount+' 题，收藏 '+saved.length+' 句，错过 '+missed.length+' 句。','查看收藏','#saved'));
+    return;
+  }
+  const state=result(entry);
+  if(state)choices=state.offered.map(id=>byId.get(id));
+  if(entry!==current||!choices.length){
+    if(!state){
+      const pool=entries.filter(other=>other.group===entry.group&&other!==entry);
+      choices=mix([entry,...mix(pool).slice(0,2)]);
+    }
+    current=entry;
+    round=entries.length-left.length+Number(!state);
+  }
+  const cipher=FlavorText.challengeCipher(entry);
+  const answer=FlavorText.decrypt(cipher.text);
+  if(!answer.ok||answer.plain!==entry.plain)throw Error('题目回读失败');
+  $('roundNo').textContent=gift?'好友分享 · '+entry.code:'第 '+round+' / '+entries.length+' 题';
+  $('roundType').textContent=state?'本题已结束':'三选一';
+  $('gScene').textContent='场景 · '+cipher.theme;
+  $('remaining').textContent='剩余 '+left.length+' 题';
+  $('progressFill').style.width=(100*(entries.length-left.length)/entries.length)+'%';
+  $('gQuestion').textContent=cipher.text;
+  $('answers').replaceChildren();$('outcome').replaceChildren();
+  $('qTitle').textContent=state?'本题答案':'猜猜原句是哪一句？';
+  $('reminder').hidden=!!state;
+  choices.forEach((choice,i)=>{
+    const btn=button('','answer',()=>submit(entry,choice));
+    const right=choice.plain===answer.plain,picked=state?.chosen===choice.id;
+    const body=node('span','answerBody');
+    body.append(node('span','answerText',choice.plain));
+    btn.append(node('b','',state&&right?'✓':picked?'×':'ABC'[i]),body,tier(choice.rank));
+    if(state){
+      btn.disabled=true;btn.classList.add(right?'yes':picked?'no':'dim');
+      const label=state.correct||picked?'已收藏':saved.includes(choice)?'已在收藏中':'错过了';
+      body.append(node('small','pickLabel',(picked?'你选的 · ':'')+label));
+    }
+    $('answers').append(btn);
+  });
+  if(state){
+    const message=state.legacy?'旧版记录仅保留原句和你的选择。':
+      state.correct?'答对了，三句都已收藏！':'答错了，只收下你选的那句。';
+    const status=node('strong',state.correct?'':'miss',message);
+    status.id='resultLabel';
+    const go=button(left.length?'下一题 →':'查看本期结果 →','action',next);
+    go.id='nextRound';$('outcome').append(status,card(entry),go);
+  }
+}
+async function submit(e,choice){
+  if(current!==e||section!=='play')return;
+  const offered=choices.map(item=>item.id);
+  for(const btn of $('answers').children)btn.disabled=true;
+  const save=()=>{
+    // 同一题只写一次。分享码、刷新、历史记录和第二个标签页都读取相同结果。
+    if(!result(e))write('answer.'+e.id,[choice.id,Date.now(),...offered].join('.'));
+  };
+  try{
+    if(navigator.locks)await navigator.locks.request(key+e.id,save);
+    else save();
+  }catch{save()}
+  if(current!==e||section!=='play')return;
+  showRound(e);
+  $('resultLabel').scrollIntoView({block:'nearest'});
+}
+function showGift(open){
+  $('giftForm').hidden=!open;$('openGift').setAttribute('aria-expanded',String(open));
+  $('giftError').hidden=true;
+  if(open)$('giftCode').focus({preventScroll:true});
+}
+function invalid(){
+  $('giftError').hidden=false;
+  $('giftError').textContent='没有找到这个礼包码。请核对 GW- 后的四位字符。';
+}
+function codeEntry(s){
+  const match=/^(?:https?:\/\/[^#\s]+#gift=)?GW-([A-Z0-9]{4})$/i.exec(s.trim());
+  return match&&byId.get(match[1].toUpperCase());
+}
+function render(){
+  if(viewer.open)viewer.close();
+  const route=location.hash.slice(1);
+  gift=route.startsWith('gift=')?route.slice(5):'';
+  const oldSection=section;
+  section=route.startsWith('gift=')?'play':['play','saved','missed'].includes(route)?route:'write';
+  const game=section!=='write';
+  $('game').hidden=!game;$('writer').hidden=game;
+  for(const [id,selected] of [['navPlay',game],['navWrite',!game],['playTab',section==='play'],['savedTab',section==='saved'],['missedTab',section==='missed']]){
+    if(selected)$(id).setAttribute('aria-current','page');else $(id).removeAttribute('aria-current');
+  }
+  if(!game)return;
+  showGift(false);
+  $('stage').hidden=section!=='play';$('shelf').hidden=section==='play';
+  if(section!=='play'){
+    if(oldSection!==section)$('tierFilter').value='';
+    shelf(section);return;
+  }
+  const requested=codeEntry(gift);
+  if(route.startsWith('gift=')&&!requested){
+    gift='';showGift(true);invalid();
+  }
+  showRound(requested||pick());
+}
+$('openGift').onclick=()=>showGift($('giftForm').hidden);
+$('giftForm').onsubmit=e=>{
+  e.preventDefault();
+  const requested=codeEntry($('giftCode').value);
+  if(!requested){invalid();return}
+  $('giftCode').value='';navigate('#gift='+requested.code);
+};
+ranks.forEach((rank,i)=>{
+  $('tierFilter').add(new Option(rank,String(i)));$('legend').append(tier(i));
+});
+$('tierFilter').onchange=()=>shelf(section);
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+window.addEventListener('storage',e=>{
+  if(e.key===key+'wallMotion'){updateMotion();return}
+  if(e.key===key+'wall'){refreshWall();return}
+  if(e.key===null){memory.clear();refreshWall();render();return}
+  if(e.key?.startsWith(key+'answer.')&&read('wall'))refreshWall();
+  if(section==='write'||!e.key?.startsWith(key+'answer.'))return;
+  if(section!=='play')shelf(section);
+  else if(current)showRound(current);
+});
+window.addEventListener('pageshow',e=>{if(e.persisted){refreshWall();render()}});
+refreshWall();
+render();
+})();
+</script>
+<!-- 玩法止 -->
+</body>
+</html>

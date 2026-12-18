@@ -1,0 +1,71 @@
+<div id="quoteWall" aria-hidden="true" hidden></div>
+<dialog id="wallViewer" aria-label="动态背景预览">
+<div id="wallViewBar"><strong>背景预览</strong><button type="button" class="motionSwitch">暂停</button><button type="button" id="exitView">退出预览</button></div>
+</dialog>
+<nav id="mainNav" aria-label="站内导航">
+<a href="#write" id="navWrite">加密与还原</a>
+<a href="#play" id="navPlay"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><g fill="#ffda36" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 2 3.3 6.3 7 .9-5.2 5 1.4 7-6.5-3.3-6.5 3.3 1.4-7-5.2-5 7-.9Z"/></g></svg>猜梗挑战</a>
+</nav>
+<div id="game" hidden>
+<div class="gHero">
+<div><div class="kicker">2026 秋冬刊 <i></i> 10 – 12 月</div>
+<h1>这句 <mark>什么梗</mark>？</h1>
+<p>读 AI 味密文，选出藏在里面的原句。每题只有一次机会。</p></div>
+<svg class="gArt" width="192" height="126" viewBox="0 0 192 126" aria-hidden="true">
+<g stroke="#20211c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-13 82 60)"><rect x="29" y="21" width="97" height="78" rx="10" fill="#20211c"/><rect x="25" y="15" width="97" height="78" rx="10" fill="#d5f7a3"/><path d="M44 38h44M44 52h25M44 66h40" fill="none"/></g>
+<g transform="rotate(10 123 72)"><path d="M82 26h73q12 0 12 12v50q0 12-12 12h-30l-14 17-6-17H82q-12 0-12-12V38q0-12 12-12Z" fill="#20211c"/><path d="M77 20h73q12 0 12 12v50q0 12-12 12h-30l-14 17-6-17H77q-12 0-12-12V32q0-12 12-12Z" fill="#ffdc39"/>
+<rect x="76" y="34" width="75" height="46" rx="19" fill="#20211c"/><g stroke="#fff" stroke-width="6"><path d="M93 50v11M110 50v11"/></g>
+<path stroke="#ffdc39" stroke-width="4" fill="none" d="M125 52q0-9 8-9c8 0 8 10 3 12l-4 3v2m0 7v.5"/></g><path d="M163 10l-2 8m19-2-9 7m15 11-9 1M17 66l-3 9-9 3 9 3 3 9 3-9 9-3-9-3Z" fill="#fff"/>
+</g></svg>
+</div>
+<div class="gTop" id="gTop">
+<div class="gTabs"><a href="#play" id="playTab">挑战</a><a href="#saved" id="savedTab">我的收藏 <b id="ns">0</b></a><a href="#missed" id="missedTab">错过的 <b id="nm">0</b></a></div>
+<button type="button" id="openGift" aria-expanded="false" aria-controls="giftForm"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11v10h16V11M2 7h20v5H2zM12 7v14M12 7C1 8 5-3 12 7c7-10 11 1 0 0Z"/></svg>输入礼包码</button>
+</div>
+<form id="giftForm" hidden><label for="giftCode">领取朋友分享的题目</label><input type="text" id="giftCode" autocomplete="off" placeholder="输入 GW- 开头的礼包码或链接" maxlength="256"><button type="submit" class="action">打开题目</button><p id="giftError" role="alert" hidden></p></form>
+<p id="noStore" class="bad" hidden>浏览器阻止了本地保存，离开页面后答题记录可能丢失。</p>
+<div id="stage">
+<div class="gBoard">
+<div class="gPrompt">
+<div class="gLine"><strong id="roundNo"></strong><span id="roundType"></span></div>
+<div class="gProgress"><div id="progressFill"></div></div>
+<div class="gWord"><span id="gScene"></span><h2 id="gQuestion" tabindex="-1"></h2></div>
+<div class="gLine gSmall"><span>AI 味密文 · 优先相近场景</span><span id="remaining"></span></div>
+</div>
+<div class="gAnswers">
+<h2 id="qTitle">猜猜原句是哪一句？</h2>
+<div id="answers"></div>
+<div id="outcome" aria-live="polite"></div>
+<p class="gSmall" id="reminder">答对收下三句，答错只收你选的那句。选中即提交。</p>
+</div>
+</div>
+</div>
+<div id="shelf" hidden>
+<div class="gLine"><h2 id="shelfTitle"></h2><select id="tierFilter" aria-label="按品质筛选"><option value="">全部品质</option></select></div>
+<p class="gSmall" id="shelfInfo"></p>
+<div id="wallTools" hidden>
+<svg class="wallArt" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+<g stroke="#20211c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<rect x="3" y="6" width="32" height="29" rx="7" fill="#ffda36" transform="rotate(-9 19 20)"/>
+<path d="m10 19 11-5m-10 11 17-8m-9 11 9-4"/>
+<path d="m31 1 2.5 6.5L39 10l-5.5 2-2.5 6-2-6-6-2 6-2.5Z" fill="white"/></g></svg>
+<div class="wallTitle"><strong>动态背景</strong><b id="wallCount" aria-live="polite"></b>
+<p id="wallHint" class="gSmall">点卡片上的「加入背景」，可以多选。</p></div>
+<div id="wallActions" hidden>
+<button type="button" id="previewWall"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg>预览</button>
+<button type="button" class="motionSwitch">暂停</button>
+<button type="button" id="clearWall" aria-label="清空背景，保留所有收藏">清空背景</button>
+</div>
+</div>
+<div id="records"></div>
+</div>
+<details id="gameRules"><summary>品质、礼包码和答题记录</summary>
+<p>每道题都来自近期流传的梗。我们结合原句和出现的场景写成一条 AI 味线索，再把原句编码进文字。答案和出处在提交后揭晓。月份指近期传播或收录时间。</p>
+<div id="legend"></div><p>从圈内用语、平台热梗、跨圈传播到广泛流行，按传播范围、二创数量和榜单收录情况人工分档。品质只描述知名度，和答对概率无关。</p>
+<p>答对时，三个选项都加入收藏。答错时，只收藏你选的那句，另外两句里还没收藏的会出现在「错过的」。同一句只收藏一次，在其他题里拿到后会自动移出「错过的」。</p>
+<p>在「我的收藏」中选一句或多句加入全站背景。小众有青色墨点，热门带蓝色拖影，出圈有紫色星芒，现象级带金色流光。点击「已加入」可单独移出，清空背景会保留全部收藏。</p>
+<p>每句话有一个固定礼包码。朋友打开分享链接或输入码，就能挑战这道题。已答过的题只显示结果，不能重答。</p>
+<p>本页只在当前浏览器保存题号、选项、作答、进度和背景设置。不同设备不互通，清除网站数据会丢失记录。原话输入框中的内容不会写入题库。</p>
+</details>
+</div>
